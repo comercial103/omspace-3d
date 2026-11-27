@@ -47,7 +47,8 @@ body.sw #hint{bottom:98px}
  #views{right:8px;top:8px;width:150px;max-height:60%} #views.shut button.v,#views.shut h4{display:none}
  #vt{display:block!important;font-weight:600} #bar{bottom:8px} #hint{bottom:64px;font-size:11px} #mm{top:84px;left:8px;width:170px;height:170px}
 }
-</style><style id="nf-lift">.nf #bar,.nf #gl,.nf #swipe,.nf #hint,.nf #joy{margin-bottom:72px}</style><script>/netlify\.app$/.test(location.hostname)&&document.documentElement.classList.add("nf")</script><meta name="robots" content="noindex,nofollow"></head><body>
+</style><style id="nf-lift">.nf #bar,.nf #gl,.nf #swipe,.nf #hint,.nf #joy{margin-bottom:72px}</style><script>/netlify\.app$/.test(location.hostname)&&document.documentElement.classList.add("nf")</script><meta name="robots" content="noindex,nofollow"><script src="../ar-android.js"></script>
+</head><body>
 <canvas id="c" tabindex="0"></canvas><div id="vig"></div>
 <header class="panel"><b>OM DOMES</b><span>Dome D6 <small>(v08)</small></span></header>
 <nav id="views" class="panel shut"><button id="vt">Views ▾</button></nav>
@@ -1531,9 +1532,7 @@ function arOpen(platform) { const base = location.href.replace(/[#?].*$/, '').re
   if (!ANDR) {
     const a=document.createElement('a'); a.href=new URL(AR.glb, base).href; a.download='dome-d6.glb'; a.click(); return;
   }
-  if (location.protocol !== 'https:') { alert('AR opens from the https link of this page.'); return; }
-  location.href = 'intent://arvr.google.com/scene-viewer/1.0?file=' + encodeURIComponent(new URL(AR.glb, base).href) + '&mode=ar_preferred&title=' + encodeURIComponent(AR.title)
-    + '#Intent;scheme=https;package=com.google.android.googlequicksearchbox;action=android.intent.action.VIEW;S.browser_fallback_url=' + encodeURIComponent(location.href) + ';end;'; }
+  return window.omArAndroid ? omArAndroid(new URL(AR.glb, base).href, AR.title) : alert('AR is still loading, try again in a second.'); }
 const bar = $('#bar'), bt = {};
 for (const b of BTN) { if (b === '|') { bar.appendChild(document.createElement('i')); continue; } const e = document.createElement('button'); e.textContent = b[1]; e.onclick = () => act(b[0]); bar.appendChild(e); bt[b[0]] = e; }
 function toggle(k) { S[k] = !S[k]; if (k === 'eve') { applySky(); mirrorProbes(); } if (k === 'cut') { cut.constant = S.cut ? CUT_H : 1e4; renderer.shadowMap.needsUpdate = true; }

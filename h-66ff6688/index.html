@@ -38,7 +38,8 @@ header span{display:block;font-size:12px;opacity:.72;margin-top:2px;letter-spaci
  #views{right:8px;top:8px;width:150px;max-height:60%} #views.shut{width:auto} #views.shut button.v,#views.shut h4{display:none} #mm{left:8px;top:86px;width:146px;height:108px}
  #vt{display:block!important;font-weight:600} #bar{bottom:8px} #hint{bottom:64px;font-size:11px} #arr{bottom:100px}
 }
-.ar a{color:inherit;text-decoration:underline;cursor:pointer}#swh{position:fixed;left:50%;bottom:76px;transform:translateX(-50%);font-size:12px;padding:4px 10px;opacity:.92;transition:opacity 1s;pointer-events:none}</style></head><body>
+.ar a{color:inherit;text-decoration:underline;cursor:pointer}#swh{position:fixed;left:50%;bottom:76px;transform:translateX(-50%);font-size:12px;padding:4px 10px;opacity:.92;transition:opacity 1s;pointer-events:none}</style><script src="../ar-android.js"></script>
+</head><body>
 <canvas id="c" tabindex="0"></canvas>
 <header class="panel"><b>OM SPACE</b><span class="t">Litochoro</span><span>Passive House · garden and landscape illustrative</span><span class="ar"><a id="arI" rel="ar" href="omspace-litochoro.usdz"><img alt="" width="1" height="1" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==">AR iOS</a> · <a id="arA" href="#">AR Android</a></span></header>
 <nav id="views" class="panel shut"><button id="vt">Views ▾</button></nav>
@@ -1505,8 +1506,7 @@ setTimeout(() => { const l = $('#load'); l.style.opacity = 0; setTimeout(() => l
   // AR buttons: iOS = USDZ Quick Look (rel=ar link), Android = Scene Viewer with the GLB next to this page (needs the published https link)
   const glb = new URL('omspace-litochoro.glb', location.href).href;
   document.getElementById('arA').addEventListener('click', e => { e.preventDefault();
-    if (location.protocol !== 'https:') { alert('AR opens from the published link (https).'); return; }
-    location.href = 'intent://arvr.google.com/scene-viewer/1.0?file=' + encodeURIComponent(glb) + '&mode=ar_preferred&title=' + encodeURIComponent('OM SPACE · Litochoro') + '#Intent;scheme=https;package=com.google.android.googlequicksearchbox;action=android.intent.action.VIEW;S.browser_fallback_url=' + encodeURIComponent(location.href) + ';end;'; });
+    if (window.omArAndroid) omArAndroid(glb, 'OM SPACE · Litochoro'); else alert('AR is still loading, try again in a second.'); });
   document.getElementById('arI').addEventListener('click', e => { if (!/iP(hone|ad|od)|Macintosh/.test(navigator.userAgent) || location.protocol === 'file:') { e.preventDefault(); alert('AR on iPhone/iPad opens from the published link.'); } });
   // phones: the bottom button bar scrolls sideways
   if (matchMedia('(pointer:coarse)').matches) { const s = document.createElement('div'); s.id = 'swh'; s.className = 'panel'; s.textContent = '← swipe the buttons →'; document.body.appendChild(s); setTimeout(() => { s.style.opacity = 0; }, 7000); }
