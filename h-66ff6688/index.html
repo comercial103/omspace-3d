@@ -1505,6 +1505,7 @@ setTimeout(() => { const l = $('#load'); l.style.opacity = 0; setTimeout(() => l
   document.addEventListener('pointerlockchange', () => { VW && VW.ui && VW.ui(); });
   // AR buttons: iOS = USDZ Quick Look (rel=ar link), Android = Scene Viewer with the GLB next to this page (needs the published https link)
   const glb = new URL('omspace-litochoro.glb', location.href).href;
+  if (window.omArSetup) omArSetup(glb, 'OM SPACE · Litochoro');
   document.getElementById('arA').addEventListener('click', e => { e.preventDefault();
     if (window.omArAndroid) omArAndroid(glb, 'OM SPACE · Litochoro'); else alert('AR is still loading, try again in a second.'); });
   document.getElementById('arI').addEventListener('click', e => { if (!/iP(hone|ad|od)|Macintosh/.test(navigator.userAgent) || location.protocol === 'file:') { e.preventDefault(); alert('AR on iPhone/iPad opens from the published link.'); } });

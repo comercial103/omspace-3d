@@ -1,73 +1,119 @@
-/* OM SPACE · Android AR (Scene Viewer) — shared by all model pages. 3D Factory, 27.11.2026.
-   1) Google app intent (mode=ar_preferred: AR, or 3D view if the phone has no AR).
-   2) If Chrome comes back to this page (fallback #om-ar-1 / nothing happens in 4 s), a panel explains why
-      and offers: AR through Google Play Services for AR (com.google.ar.core, ar_only), the web 3D viewer,
-      install/update links, download of the .glb. In-app browsers (Telegram, WhatsApp, Instagram…) → "open in Chrome". */
+/* OM SPACE · AR Android — one button, nothing to install. 3D Factory, 27.11.2026 (Artem: «по дефолту без дополнительных приложений»).
+   Order: 1) WebXR in Chrome via <model-viewer> (prepared in the background on AR-capable phones);
+          2) Google Scene Viewer (Google app, mode=ar_preferred: AR, or its 3D view if the phone has no AR);
+          3) AR impossible (Chrome came back to the page or nothing opened in 4 s) → stay in our 3D with one line:
+             "AR is not available on this phone — showing 3D." + "More options".
+   Built-in browsers of messengers → "Open in Chrome". iOS uses Quick Look in the page, not this file.
+   Page API: omArSetup(glbUrl, title) once after load; omArAndroid(glbUrl, title) from the AR Android button. */
 (function () {
   var UA = navigator.userAgent, ANDROID = /Android/i.test(UA);
   var INAPP = ANDROID && /; wv\)|Telegram|WhatsApp|Instagram|FBAN|FBAV|FB_IAB|Line\/|MicroMessenger|Viber/i.test(UA);
-  var CUR = null, timer = 0, left = false;
-  var PLAY = function (id) { return 'https://play.google.com/store/apps/details?id=' + id; };
+  var MV = 'https://ajax.googleapis.com/ajax/libs/model-viewer/4.1.0/model-viewer.min.js';
+  var CUR = null, XR = false, mv = null, mvReady = false, wantAR = false, timer = 0, left = false;
+  var MSG_NOAR = 'AR is not available on this phone — showing 3D.';
   function page() { return location.href.replace(/#.*$/, ''); }
+  function enc(s) { return encodeURIComponent(s).replace(/\(/g, '%28').replace(/\)/g, '%29'); }
   function intent(pkg, mode, step) {
-    return 'intent://arvr.google.com/scene-viewer/1.0?file=' + encodeURIComponent(CUR.glb) + '&mode=' + mode +
-      '&title=' + encodeURIComponent(CUR.title).replace(/\(/g, '%28').replace(/\)/g, '%29') +
+    return 'intent://arvr.google.com/scene-viewer/1.0?file=' + enc(CUR.glb) + '&mode=' + mode + '&title=' + enc(CUR.title) +
       '#Intent;scheme=https;package=' + pkg + ';action=android.intent.action.VIEW;S.browser_fallback_url=' +
       encodeURIComponent(page() + '#om-ar-' + step) + ';end;';
   }
   function go(url) { left = false; clearTimeout(timer); location.href = url;
-    timer = setTimeout(function () { if (!left && document.visibilityState === 'visible') panel('slow'); }, 4000); }
+    timer = setTimeout(function () { if (!left && document.visibilityState === 'visible') noAR(); }, 4000); }
   document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden') { left = true; clearTimeout(timer); } });
-  function btn(label, href, onclick, main) {
-    var a = document.createElement('a'); a.textContent = label; a.href = href || '#';
-    a.style.cssText = 'display:block;margin:8px 0 0;padding:11px 12px;border-radius:10px;text-decoration:none;font-weight:600;text-align:center;' +
-      (main ? 'background:#0e6b7c;color:#fff' : 'background:#eef3f4;color:#0e3d47');
-    if (onclick) a.onclick = function (e) { e.preventDefault(); onclick(); };
+  function css(e, s) { e.style.cssText = s; return e; }
+  function link(label, href, fn, main) {
+    var a = css(document.createElement('a'), 'display:block;margin:8px 0 0;padding:11px 12px;border-radius:10px;text-decoration:none;font-weight:600;text-align:center;' +
+      (main ? 'background:#0e6b7c;color:#fff' : 'background:#eef3f4;color:#0e3d47'));
+    a.textContent = label; a.href = href || '#';
+    if (fn) a.onclick = function (e) { e.preventDefault(); fn(); };
     if (href && /^https:\/\/(play\.google|arvr\.google)/.test(href)) a.target = '_blank';
     return a;
   }
+  function box(id, s) { var o = document.getElementById(id); if (o) o.remove(); var d = css(document.createElement('div'), s); d.id = id; document.body.appendChild(d); return d; }
+  function close() { ['om-ar-help', 'om-ar-toast'].forEach(function (i) { var o = document.getElementById(i); if (o) o.remove(); }); }
+  /* one short line at the bottom; optional small buttons */
+  function toast(msg, btns, keep) {
+    close();
+    var d = box('om-ar-toast', 'position:fixed;left:50%;bottom:86px;transform:translateX(-50%);width:max-content;max-width:92vw;z-index:99999;' +
+      'background:rgba(20,30,35,.92);color:#fff;border-radius:12px;padding:10px 14px;font:14px/1.35 -apple-system,system-ui,Roboto,sans-serif;display:flex;gap:10px;align-items:center;flex-wrap:wrap');
+    d.appendChild(document.createTextNode(msg));
+    (btns || []).forEach(function (b) { var a = css(document.createElement('a'), 'color:#7fe0ef;font-weight:600;text-decoration:none'); a.href = '#'; a.textContent = b[0];
+      a.onclick = function (e) { e.preventDefault(); b[1](); }; d.appendChild(a); });
+    if (!keep) setTimeout(function () { if (d.parentNode && !(btns && btns.length)) d.remove(); }, 6000);
+    if (btns && btns.length) setTimeout(function () { if (d.parentNode) d.remove(); }, 15000);
+  }
+  function noAR() { clearTimeout(timer); toast(MSG_NOAR, [['More options', function () { panel('more'); }]]); }
   function panel(why) {
-    clearTimeout(timer);
-    var old = document.getElementById('om-ar-help'); if (old) old.remove();
-    var d = document.createElement('div'); d.id = 'om-ar-help';
-    d.style.cssText = 'position:fixed;left:50%;bottom:16px;transform:translateX(-50%);width:min(92vw,380px);z-index:99999;' +
-      'background:#fff;color:#1d2327;border-radius:16px;box-shadow:0 10px 40px rgba(0,0,0,.35);padding:16px 16px 12px;font:14px/1.4 -apple-system,system-ui,Roboto,sans-serif';
-    var t = {
-      inapp: 'This app’s built-in browser cannot open AR. Open this page in Chrome.',
-      'om-ar-1': 'AR did not start: the Google app on this phone could not open the model (missing, disabled or out of date).',
-      'om-ar-2': 'AR did not start: Google Play Services for AR is missing or out of date, or this phone does not support AR.',
-      slow: 'AR did not start. Try one of these:',
+    close();
+    var d = box('om-ar-help', 'position:fixed;left:50%;bottom:16px;transform:translateX(-50%);width:min(92vw,380px);z-index:99999;' +
+      'background:#fff;color:#1d2327;border-radius:16px;box-shadow:0 10px 40px rgba(0,0,0,.35);padding:16px 16px 12px;font:14px/1.4 -apple-system,system-ui,Roboto,sans-serif');
+    var t = {inapp: 'This app’s built-in browser cannot open AR. Open this page in Chrome.',
+      more: 'AR needs a phone with AR support (Google Play Services for AR). You can try again or open the model another way:',
       http: 'AR opens from the https link of this page.',
-      desk: 'AR Android works on an Android phone: open this page there.'
-    }[why] || 'AR did not start.';
+      desk: 'AR Android works on an Android phone: open this page there.'}[why] || '';
     var h = document.createElement('div'); h.innerHTML = '<b style="font-size:15px">AR Android</b><br>'; h.appendChild(document.createTextNode(t)); d.appendChild(h);
     if (why === 'inapp') {
-      d.appendChild(btn('Open in Chrome', 'intent://' + page().replace(/^https?:\/\//, '') + '#Intent;scheme=https;package=com.android.chrome;end;', null, true));
-      d.appendChild(btn('Copy link', null, function () { (navigator.clipboard ? navigator.clipboard.writeText(page()) : Promise.reject()).then(function () { alert('Link copied'); }, function () { prompt('Copy this link:', page()); }); }));
-    } else if (CUR && ANDROID && location.protocol === 'https:') {
-      if (why !== 'om-ar-2') d.appendChild(btn('Try AR again (Google Play Services for AR)', null, function () { d.remove(); go(intent('com.google.ar.core', 'ar_only', 2)); }, true));
-      if (why !== 'om-ar-1') d.appendChild(btn('Try AR again (Google app)', null, function () { d.remove(); go(intent('com.google.android.googlequicksearchbox', 'ar_preferred', 1)); }, why === 'om-ar-2'));
-      d.appendChild(btn('Update Google Play Services for AR', PLAY('com.google.ar.core')));
-      d.appendChild(btn('Update Google app', PLAY('com.google.android.googlequicksearchbox')));
-      d.appendChild(btn('Open 3D view in the browser', 'https://arvr.google.com/scene-viewer?file=' + encodeURIComponent(CUR.glb) + '&title=' + encodeURIComponent(CUR.title)));
+      d.appendChild(link('Open in Chrome', 'intent://' + page().replace(/^https?:\/\//, '') + '#Intent;scheme=https;package=com.android.chrome;end;', null, true));
+      d.appendChild(link('Copy link', null, function () { (navigator.clipboard ? navigator.clipboard.writeText(page()) : Promise.reject()).then(function () { toast('Link copied.'); }, function () { prompt('Copy this link:', page()); }); }));
+    } else if (why === 'more' && CUR) {
+      d.appendChild(link('Try AR (Google app)', null, function () { close(); go(intent('com.google.android.googlequicksearchbox', 'ar_preferred', 1)); }, true));
+      d.appendChild(link('Try AR (Google Play Services for AR)', null, function () { close(); go(intent('com.google.ar.core', 'ar_only', 2)); }));
+      d.appendChild(link('3D view (Google app)', null, function () { close(); go(intent('com.google.android.googlequicksearchbox', '3d_only', 3)); }));
+      d.appendChild(link('Install Google Play Services for AR', 'https://play.google.com/store/apps/details?id=com.google.ar.core'));
     }
-    if (CUR && why !== 'inapp') { var dl = btn('Download the model (.glb)', CUR.glb); dl.download = CUR.glb.split('/').pop(); d.appendChild(dl); }
-    var x = btn('Close', null, function () { d.remove(); }); x.style.background = 'transparent'; x.style.color = '#667'; d.appendChild(x);
-    document.body.appendChild(d);
+    if (CUR && why !== 'inapp') { var dl = link('Download the model (.glb)', CUR.glb); dl.download = CUR.glb.split('/').pop(); d.appendChild(dl); }
+    var x = link('Close', null, close); x.style.background = 'transparent'; x.style.color = '#667'; d.appendChild(x);
+  }
+  /* WebXR through <model-viewer>: prepared in the background only on phones that report immersive-ar */
+  function prepXR() {
+    if (mv || !CUR) return;
+    var s = document.createElement('script'); s.type = 'module'; s.src = MV; s.onerror = function () { XR = false; }; document.head.appendChild(s);
+    mv = document.createElement('model-viewer');
+    mv.setAttribute('src', CUR.glb); mv.setAttribute('ar', ''); mv.setAttribute('ar-modes', 'webxr'); mv.setAttribute('loading', 'eager');
+    mv.setAttribute('alt', CUR.title); mv.setAttribute('interaction-prompt', 'none');
+    var hide = 'position:fixed;left:0;bottom:0;width:2px;height:2px;opacity:0;pointer-events:none;z-index:-1;background:transparent';
+    css(mv, hide);
+    mv.addEventListener('load', function () { mvReady = true; if (wantAR) { wantAR = false; toast('AR is ready.', [['Start AR', startXR]], true); } });
+    mv.addEventListener('error', function () { XR = false; if (wantAR) { wantAR = false; go(intent('com.google.android.googlequicksearchbox', 'ar_preferred', 1)); } });
+    mv.addEventListener('ar-status', function (e) {
+      var st = e.detail && e.detail.status;
+      if (st === 'session-started') close();
+      if (st === 'not-presenting') css(mv, hide);
+      if (st === 'failed') { css(mv, hide); XR = false; noAR(); }
+    });
+    document.body.appendChild(mv);
+  }
+  function startXR() {
+    close();
+    css(mv, 'position:fixed;inset:0;width:100vw;height:100vh;z-index:99998;background:transparent');
+    try { var p = mv.activateAR(); if (p && p.catch) p.catch(function () { css(mv, 'display:none'); noAR(); }); } catch (e) { noAR(); }
   }
   function fromHash() {
-    var m = /^#(om-ar-[12])$/.exec(location.hash); if (!m) return;
-    history.replaceState(null, '', page()); panel(m[1]);
+    var m = /^#om-ar-([123])$/.exec(location.hash); if (!m) return;
+    history.replaceState(null, '', page()); left = true; clearTimeout(timer); noAR();
   }
   window.addEventListener('hashchange', fromHash);
-  window.addEventListener('load', function () { if (/^#om-ar-/.test(location.hash)) { try { CUR = JSON.parse(sessionStorage.getItem('om-ar') || 'null'); } catch (e) {} fromHash(); } });
-  window.omArAndroid = function (glb, title) {
+  window.addEventListener('load', function () {
+    if (/^#om-ar-/.test(location.hash)) { try { CUR = CUR || JSON.parse(sessionStorage.getItem('om-ar') || 'null'); } catch (e) {} fromHash(); }
+  });
+  window.omArSetup = function (glb, title) {
     CUR = {glb: new URL(glb, location.href).href, title: title || document.title};
     try { sessionStorage.setItem('om-ar', JSON.stringify(CUR)); } catch (e) {}
+    if (!ANDROID || INAPP || location.protocol !== 'https:' || !navigator.xr || !navigator.xr.isSessionSupported) return;
+    navigator.xr.isSessionSupported('immersive-ar').then(function (ok) {
+      XR = !!ok; if (!XR) return;
+      var later = function () { setTimeout(prepXR, 1500); };
+      if (document.readyState === 'complete') later(); else window.addEventListener('load', later);
+    }, function () {});
+  };
+  window.omArAndroid = function (glb, title) {
+    if (!CUR || CUR.glb !== new URL(glb, location.href).href) window.omArSetup(glb, title);
     if (!ANDROID) return panel('desk');
     if (INAPP) return panel('inapp');
     if (location.protocol !== 'https:') return panel('http');
+    if (XR && mv && mvReady && mv.canActivateAR !== false) return startXR();
+    if (XR) { wantAR = true; prepXR(); toast('Preparing AR… (loading the model)', [['Skip', function () { wantAR = false; go(intent('com.google.android.googlequicksearchbox', 'ar_preferred', 1)); }]], true); return; }
     go(intent('com.google.android.googlequicksearchbox', 'ar_preferred', 1));
   };
-  if (/^#om-ar-/.test(location.hash)) { try { CUR = JSON.parse(sessionStorage.getItem('om-ar') || 'null'); } catch (e) {} }
 })();

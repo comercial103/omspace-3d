@@ -1523,6 +1523,7 @@ $('#vt').onclick = () => vn.classList.toggle('shut');
 const IOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1), ANDR = /Android/i.test(navigator.userAgent);
 const PHONE = IOS || ANDR || (TOUCH && matchMedia('(hover:none)').matches);
 const AR = {usdz: '../d6-28eab25d/dome-d6.usdz', glb: '../d6-28eab25d/dome-d6.glb', title: 'OM SPACE · OM DOMES · D6 (30 m²)'};
+if (window.omArSetup) omArSetup(new URL(AR.glb, location.href.replace(/[#?].*$/, '').replace(/[^/]*$/, '')).href, AR.title);
 const BTN = [['orbit', 'Orbit'], ['walk', 'Walk'], '|', ['map', 'Map'], ['cut', 'Cut'], ['labels', 'Labels'], ['eve', 'Evening'], ['glass', 'Glass ▾'], '|', ['fs', 'Full screen']].concat(['|', ['arios', 'AR iOS'], ['arandroid', 'AR Android']]);
 function arOpen(platform) { const base = location.href.replace(/[#?].*$/, '').replace(/[^/]*$/, '');
   if (platform === 'ios' && IOS) { const a = document.createElement('a'); a.rel = 'ar'; a.href = new URL(AR.usdz, base).href; a.appendChild(document.createElement('img')); document.body.appendChild(a); a.click(); a.remove(); return; }
