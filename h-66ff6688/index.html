@@ -2,7 +2,7 @@
 <html lang="en"><head><meta name="robots" content="noindex, nofollow"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="author" content="OM SPACE">
-<title>Spyros Gkotzamanis – Litochoro (v04) · 3D model · OM SPACE</title>
+<title>OM SPACE · Litochoro (2 × 54.1 m²) · 3D model</title>
 <style>
 :root{--ink:#1d2327;--glass:rgba(255,255,255,.82);--line:rgba(20,30,35,.12);--acc:#B6653B;--accink:#FCFAF6}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -40,7 +40,7 @@ header span{display:block;font-size:12px;opacity:.72;margin-top:2px;letter-spaci
 }
 .ar a{color:inherit;text-decoration:underline;cursor:pointer}#swh{position:fixed;left:50%;bottom:76px;transform:translateX(-50%);font-size:12px;padding:4px 10px;opacity:.92;transition:opacity 1s;pointer-events:none}</style></head><body>
 <canvas id="c" tabindex="0"></canvas>
-<header class="panel"><b>OM SPACE</b><span class="t">Spyros Gkotzamanis – Litochoro <small>(v04)</small></span><span>Passive House · 8.60 × 7.00 m · 2 × 54.1 m² · garden and landscape illustrative</span><span class="ar"><a id="arI" rel="ar" href="omspace-house-v4.usdz"><img alt="" width="1" height="1" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==">AR iOS</a> · <a id="arA" href="#">AR Android</a></span></header>
+<header class="panel"><b>OM SPACE</b><span class="t">Litochoro</span><span>Passive House · 8.60 × 7.00 m · 2 × 54.1 m² · garden and landscape illustrative</span><span class="ar"><a id="arI" rel="ar" href="omspace-litochoro.usdz"><img alt="" width="1" height="1" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==">AR iOS</a> · <a id="arA" href="#">AR Android</a></span></header>
 <nav id="views" class="panel shut"><button id="vt">Views ▾</button></nav>
 <div id="arr" class="panel"><button data-a="rl">⟲ Rotate</button><button data-a="rr">⟳ Rotate</button><button data-a="reset">Reset layout</button></div>
 <canvas id="mm" width="460" height="340"></canvas>
@@ -1503,10 +1503,10 @@ setTimeout(() => { const l = $('#load'); l.style.opacity = 0; setTimeout(() => l
   document.addEventListener('mousemove', e => { if (document.pointerLockElement !== cv || !VW || VW.S.mode !== 'walk') return; VW.look(e.movementX, e.movementY); });
   document.addEventListener('pointerlockchange', () => { VW && VW.ui && VW.ui(); });
   // AR buttons: iOS = USDZ Quick Look (rel=ar link), Android = Scene Viewer with the GLB next to this page (needs the published https link)
-  const glb = new URL('omspace-house-v4.glb', location.href).href;
+  const glb = new URL('omspace-litochoro.glb', location.href).href;
   document.getElementById('arA').addEventListener('click', e => { e.preventDefault();
     if (location.protocol !== 'https:') { alert('AR opens from the published link (https).'); return; }
-    location.href = 'intent://arvr.google.com/scene-viewer/1.2?file=' + encodeURIComponent(glb) + '&mode=ar_preferred&title=' + encodeURIComponent('Litochoro PH (v04)') + '#Intent;scheme=https;package=com.google.android.googlequicksearchbox;action=android.intent.action.VIEW;S.browser_fallback_url=' + encodeURIComponent(location.href) + ';end;'; });
+    location.href = 'intent://arvr.google.com/scene-viewer/1.2?file=' + encodeURIComponent(glb) + '&mode=ar_preferred&title=' + encodeURIComponent('OM SPACE · Litochoro') + '#Intent;scheme=https;package=com.google.android.googlequicksearchbox;action=android.intent.action.VIEW;S.browser_fallback_url=' + encodeURIComponent(location.href) + ';end;'; });
   document.getElementById('arI').addEventListener('click', e => { if (!/iP(hone|ad|od)|Macintosh/.test(navigator.userAgent) || location.protocol === 'file:') { e.preventDefault(); alert('AR on iPhone/iPad opens from the published link.'); } });
   // phones: the bottom button bar scrolls sideways
   if (matchMedia('(pointer:coarse)').matches) { const s = document.createElement('div'); s.id = 'swh'; s.className = 'panel'; s.textContent = '← swipe the buttons →'; document.body.appendChild(s); setTimeout(() => { s.style.opacity = 0; }, 7000); }
