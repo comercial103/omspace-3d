@@ -1532,10 +1532,11 @@ function arOpen(platform) { const base = location.href.replace(/[#?].*$/, '').re
   if (platform === 'ios') {
     const a=document.createElement('a'); a.href=base+AR.usdz; a.download=AR.usdz; a.click(); return;
   }
-  if (!ANDR || location.protocol !== 'https:') {
+  if (!ANDR) {
     const a=document.createElement('a'); a.href=base+AR.glb; a.download=AR.glb; a.click(); return;
   }
-  location.href = 'intent://arvr.google.com/scene-viewer/1.2?file=' + encodeURIComponent(base + AR.glb) + '&mode=ar_preferred&title=' + encodeURIComponent(AR.title)
+  if (location.protocol !== 'https:') { alert('AR opens from the https link of this page.'); return; }
+  location.href = 'intent://arvr.google.com/scene-viewer/1.0?file=' + encodeURIComponent(base + AR.glb) + '&mode=ar_preferred&title=' + encodeURIComponent(AR.title)
     + '#Intent;scheme=https;package=com.google.android.googlequicksearchbox;action=android.intent.action.VIEW;S.browser_fallback_url=' + encodeURIComponent(location.href) + ';end;'; }
 const bar = $('#bar'), bt = {};
 for (const b of BTN) { if (b === '|') { bar.appendChild(document.createElement('i')); continue; } const e = document.createElement('button'); e.textContent = b[1]; e.onclick = () => act(b[0]); bar.appendChild(e); bt[b[0]] = e; }

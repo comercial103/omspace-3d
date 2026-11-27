@@ -1506,7 +1506,7 @@ setTimeout(() => { const l = $('#load'); l.style.opacity = 0; setTimeout(() => l
   const glb = new URL('omspace-litochoro.glb', location.href).href;
   document.getElementById('arA').addEventListener('click', e => { e.preventDefault();
     if (location.protocol !== 'https:') { alert('AR opens from the published link (https).'); return; }
-    location.href = 'intent://arvr.google.com/scene-viewer/1.2?file=' + encodeURIComponent(glb) + '&mode=ar_preferred&title=' + encodeURIComponent('OM SPACE · Litochoro') + '#Intent;scheme=https;package=com.google.android.googlequicksearchbox;action=android.intent.action.VIEW;S.browser_fallback_url=' + encodeURIComponent(location.href) + ';end;'; });
+    location.href = 'intent://arvr.google.com/scene-viewer/1.0?file=' + encodeURIComponent(glb) + '&mode=ar_preferred&title=' + encodeURIComponent('OM SPACE · Litochoro') + '#Intent;scheme=https;package=com.google.android.googlequicksearchbox;action=android.intent.action.VIEW;S.browser_fallback_url=' + encodeURIComponent(location.href) + ';end;'; });
   document.getElementById('arI').addEventListener('click', e => { if (!/iP(hone|ad|od)|Macintosh/.test(navigator.userAgent) || location.protocol === 'file:') { e.preventDefault(); alert('AR on iPhone/iPad opens from the published link.'); } });
   // phones: the bottom button bar scrolls sideways
   if (matchMedia('(pointer:coarse)').matches) { const s = document.createElement('div'); s.id = 'swh'; s.className = 'panel'; s.textContent = '← swipe the buttons →'; document.body.appendChild(s); setTimeout(() => { s.style.opacity = 0; }, 7000); }
