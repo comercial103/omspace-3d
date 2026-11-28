@@ -1,0 +1,15 @@
+/* OM SPACE App — онлайн-сборка: экран PIN и то, что в онлайн-версии не нужно */
+.top .search{visibility:hidden}
+.fab{display:none!important}
+.pingate{position:fixed;inset:0;z-index:999;display:grid;place-items:center;padding:16px;
+  background:radial-gradient(120% 80% at 30% 0%,#3b2a7a 0%,#101116 60%) #101116;color:#F6F3EC}
+.pinbox{width:100%;max-width:340px;text-align:center;display:grid;gap:14px;padding:28px 22px;border-radius:24px;
+  background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);backdrop-filter:blur(14px)}
+.pinbox img{height:46px;margin:0 auto}
+.pinbox h1{margin:0;font-size:22px}
+.pinbox p{margin:0;color:rgba(246,243,236,.7);font-size:14px}
+.pinbox input{font:inherit;font-size:26px;letter-spacing:.4em;text-align:center;padding:12px;border-radius:14px;
+  border:1px solid rgba(255,255,255,.18);background:rgba(0,0,0,.25);color:#F6F3EC;width:100%;box-sizing:border-box}
+.pinbox input:focus{outline:2px solid #d9c08a;outline-offset:1px}
+.pinbox .btn{justify-content:center;text-align:center}
+.pinbox .pinerr{color:#f08a8a;min-height:1.2em}

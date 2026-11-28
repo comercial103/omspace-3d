@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101116">
+<title>OM SPACE App</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="hub.css">
+<link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="web.css">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="brand/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="OM SPACE">
+</head>
+<body>
+<header class="top">
+  <a href="#home" class="brandlink" title="OM SPACE"><img class="logo" src="brand/logo_white.png" alt="OM SPACE"></a>
+  <span class="brandname">OM SPACE <small id="ver"></small></span>
+  <label class="search"><input id="hq" type="search" placeholder="…" autocomplete="off"></label>
+  <select class="tsel" id="langBtn" aria-label="Language" title="Мова · Язык · Language">
+    <option value="uk">UA</option><option value="ru">RU</option><option value="en">EN</option><option value="es">ES</option><option value="de">DE</option>
+  </select>
+  <button class="ubtn" id="userBtn" title="Хто працює · Кто работает"></button>
+</header>
+<nav class="side" id="side"></nav>
+<main id="main"><p class="empty">…</p></main>
+<div class="modal" id="modal" hidden><div class="box"><button class="x" data-close>✕</button><h3 id="mt"></h3><div id="mb"></div></div></div>
+<div id="sheet" class="sheet" hidden><div class="sheet-bg" data-close></div><div class="sheet-box" id="sheetBox" role="dialog" aria-modal="true"></div></div>
+<div id="toast" class="toast" hidden></div>
+<button class="fab" id="fab">↻</button>
+<div class="foot" id="foot"></div>
+<script src="web.js"></script>
+<script src="i18n.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
