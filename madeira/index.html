@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="author" content="OM SPACE">
-<title>Madeira · Moradia T2 + underground garage (v08) · 3D model · OM SPACE</title>
+<title>Madeira · Moradia T2 + underground garage (v09) · 3D model · OM SPACE</title>
 <style>
 :root{--ink:#1d2327;--glass:rgba(255,255,255,.84);--line:rgba(20,30,35,.12);--acc:#0e6b7c;--accink:#fff;--s1:#8a6a2e}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -57,11 +57,11 @@ body.sw #hint{bottom:98px} body.sw #cutp{bottom:132px}
 }
 
 .ar{margin-left:10px}.ar a{color:inherit;text-decoration:underline;cursor:pointer}#credit{position:fixed;right:8px;bottom:4px;z-index:3;font:10px/1.3 system-ui,sans-serif;color:rgba(255,255,255,.55);text-shadow:0 0 2px #000;pointer-events:auto}#credit a{color:inherit}
-@media (max-width:700px){#credit{bottom:auto;top:44px;font-size:9px}}
+@media (max-width:700px){#credit{bottom:auto;top:150px;left:8px;right:auto;font-size:9px;text-align:left}}
 </style></head><body>
 <canvas id="c" tabindex="0"></canvas>
 <div id="credit">Cars: <a href="https://sketchfab.com/3d-models/generic-passenger-car-pack-20f9af9b8a404d5cb022ac6fe87f21f5" target="_blank" rel="noopener">“Generic passenger car pack”</a> by <a href="https://sketchfab.com/comrade1280" target="_blank" rel="noopener">Comrade1280</a>, <a href="http://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></div>
-<header class="panel"><b>OM SPACE</b><span>Madeira · Moradia T2 + underground garage <small>(v08)</small></span><span id="place"></span><em id="stg"></em><span class="ar"><a id="arI" rel="ar" href="omspace-madeira.usdz?v=v08"><img alt="" width="1" height="1" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==">AR iOS</a> · <a id="arA" href="#">AR Android</a></span></header>
+<header class="panel"><b>OM SPACE</b><span>Madeira · Moradia T2 + underground garage <small>(v09)</small></span><span id="place"></span><em id="stg"></em><span class="ar"><a id="arI" rel="ar" href="omspace-madeira.usdz?v=v08"><img alt="" width="1" height="1" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==">AR iOS</a> · <a id="arA" href="#">AR Android</a></span></header>
 <nav id="views" class="panel shut"><button id="vt">Views ▾</button></nav>
 <canvas id="mm" width="460" height="460"></canvas>
 <div id="hint" class="panel"></div>
@@ -1705,4 +1705,5 @@ requestAnimationFrame(frame);
 const L = $('#load'); L.style.opacity = 0; setTimeout(() => L.style.display = 'none', 750); window.__qa.ready = true;
 })().catch(e => { const l = document.querySelector('#lt'); if (l) l.textContent = 'Error: ' + e.message; console.error(e); });
 </script>
+<script>/* v09: phones - car credit sits 6 px under the header card; follows the header height (stage text changes it) */(()=>{const c=document.getElementById("credit"),h=document.querySelector("header");if(!c||!h)return;const f=()=>{c.style.top=innerWidth<=700?Math.round(h.getBoundingClientRect().bottom+6)+"px":"";};addEventListener("resize",f);if(window.ResizeObserver)new ResizeObserver(f).observe(h);f();})();</script>
 </body></html>
