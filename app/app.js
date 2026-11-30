@@ -17,6 +17,14 @@
     if (vars) Object.keys(vars).forEach(function (n) { s = s.replace("{" + n + "}", vars[n]); });
     return s;
   }
+  // «1 розбіжність / 2 розбіжності / 5 розбіжностей» (и так же ru/en/es/de)
+  var PLUR = { uk: ["розбіжність", "розбіжності", "розбіжностей"], ru: ["расхождение", "расхождения", "расхождений"],
+    en: ["mismatch", "mismatches", "mismatches"], es: ["diferencia", "diferencias", "diferencias"], de: ["Abweichung", "Abweichungen", "Abweichungen"] };
+  function plural(n) {
+    var f = PLUR[S.lang] || PLUR.en, a = Math.abs(n) % 100, b = a % 10;
+    if (S.lang !== "uk" && S.lang !== "ru") return n === 1 ? f[0] : f[1];
+    return a > 10 && a < 20 ? f[2] : b === 1 ? f[0] : b >= 2 && b <= 4 ? f[1] : f[2];
+  }
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   function L(o) { return o ? (o[S.lang] || o.en || o.uk || "") : ""; }
   function stage(id) { return S.boot.stages.filter(function (s) { return s.id === id; })[0]; }
@@ -54,7 +62,8 @@
   function api(path, body) {
     var opt = { headers: { "X-User": S.user || "margarita" } };
     if (body) { opt.method = "POST"; opt.headers["Content-Type"] = "application/json"; body.user = S.user; opt.body = JSON.stringify(body); }
-    return fetch(path, opt).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); });
+    return fetch(path, opt).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (d) { if (d && d.queued) setTimeout(function () { toast(nv("queued")); }, 1300); return d; });
   }
   function reload() { return api("/api/clients").then(function (d) { S.clients = d.clients; S.today = d.today; }); }
   function copyText(text) {
@@ -80,6 +89,8 @@
   ICON.search = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>';
   // v0.1.6: window.OM_WEB — онлайн-сборка для телефона (web/): только безопасные разделы, без клиентов и внутренней базы
   var WEB = !!window.OM_WEB;
+  // v0.1.10: window.OM_CLOUD — полная версия за входом Google (Cloudflare Access): человек и разделы задаёт сервер по почте входа
+  var CLOUD = !!window.OM_CLOUD;
   var TABS = WEB ? ["path", "templates"] : ["today", "clients", "path", "tasks", "templates", "assistant"];
   var WORK = ["home"].concat(TABS), BASE = WEB ? [] : ["overview", "core", "rules", "living", "journal", "models", "offers", "chats"];
   var GRAD = { home: ["#3b2a7a", "#8a6ad8"], today: ["#5a3a12", "#d0a253"], clients: ["#0d3570", "#2b8ae0"], path: ["#123f4a", "#2aa3b8"], tasks: ["#0b4f57", "#20a8a0"],
@@ -114,6 +125,9 @@
     v_fail: { uk: "Голос не розпізнано — спробуйте ще раз", ru: "Голос не распознан — попробуйте ещё раз", en: "Could not recognise the voice — try again", es: "No se reconoció la voz — inténtelo de nuevo", de: "Sprache nicht erkannt — bitte erneut" },
     v_no: { uk: "Немає доступу до мікрофона — дозвольте його в браузері", ru: "Нет доступа к микрофону — разрешите его в браузере", en: "No microphone access — allow it in the browser", es: "Sin acceso al micrófono — permítalo en el navegador", de: "Kein Mikrofonzugriff — im Browser erlauben" },
     path_web: { uk: "Етапи роботи з клієнтом: що робити на кожному і які шаблони.", ru: "Этапы работы с клиентом: что делать на каждом и какие шаблоны.", en: "Client stages: what to do at each one and which templates to use.", es: "Etapas con el cliente: qué hacer en cada una y qué plantillas usar.", de: "Etappen mit dem Kunden: was jeweils zu tun ist und welche Vorlagen." },
+    queued: { uk: "Збережено — з'явиться після оновлення (до 10 хв)", ru: "Сохранено — появится после обновления (до 10 мин)", en: "Saved — it will appear after the next update (up to 10 min)", es: "Guardado: aparecerá tras la próxima actualización (hasta 10 min)", de: "Gespeichert — erscheint nach dem nächsten Update (bis 10 Min.)" },
+    more: { uk: "Ще", ru: "Ещё", en: "More", es: "Más", de: "Mehr" },
+    logout: { uk: "Вийти", ru: "Выйти", en: "Sign out", es: "Cerrar sesión", de: "Abmelden" },
     web_note: { uk: "Онлайн-версія для телефона: етапи шляху й шаблони повідомлень. Клієнти, завдання й база знань — у робочій версії на Mac.", ru: "Онлайн-версия для телефона: этапы пути и шаблоны сообщений. Клиенты, задачи и база знаний — в рабочей версии на Mac.", en: "Online phone version: path stages and message templates. Clients, tasks and the knowledge base are in the work version on the Mac.", es: "Versión en línea para el móvil: etapas y plantillas de mensajes. Clientes, tareas y la base de conocimiento están en la versión de trabajo en el Mac.", de: "Online-Version fürs Handy: Etappen und Nachrichtenvorlagen. Kunden, Aufgaben und Wissensbasis sind in der Arbeitsversion auf dem Mac." }
   };
   function nv(k) { var x = NAVN[k]; return x ? (x[S.lang] || x.en) : t("tab_" + k); }
@@ -136,8 +150,13 @@
     $("#hq").placeholder = nv("ph"); $("#fab").title = nv("refresh");
     if (H()) { var m = {}; BASE.forEach(function (k) { m[k] = nv(k); }); H().setNames(m); if (p) H().setWho(TASK_ME[p.id] || ""); }
     var n = dueN(), hb = function (id) { return H() ? H().badge(id) : 0; };
-    $("#side").innerHTML = WORK.map(function (id) { return navItem(id, view, id === "today" ? n : 0); }).join("") + (BASE.length ? '<div class="sep" aria-hidden="true"></div>' : "") +
-      BASE.map(function (id) { return navItem(id, view, hb(id)); }).join("");
+    // телефон: 4 главные вкладки + «Ещё» (все остальные разделы — листом снизу); на компьютере — полный список
+    var all = WORK.concat(BASE), MAIN = all.slice(0, 4), rest = all.slice(4), inRest = rest.indexOf(view) >= 0;
+    var mark = function (id, h) { return MAIN.indexOf(id) < 0 ? h.replace('class="nav', 'class="nav xm') : h; };
+    $("#side").innerHTML = WORK.map(function (id) { return mark(id, navItem(id, view, id === "today" ? n : 0)); }).join("") + (BASE.length ? '<div class="sep" aria-hidden="true"></div>' : "") +
+      BASE.map(function (id) { return mark(id, navItem(id, view, hb(id))); }).join("") +
+      (rest.length ? '<a class="nav more' + (inRest ? " on" : "") + '" href="#" data-more="1"><i>☰</i><span>' + esc(nv("more")) + "</span></a>" : "");
+    S.navRest = rest;
     var on = $("#side .nav.on"); if (on && on.scrollIntoView && window.innerWidth <= 760) on.scrollIntoView({ block: "nearest", inline: "center" });
     setGrad(view);
     var hd = H() && H().data();
@@ -515,7 +534,7 @@
   function syncBanner() {
     if (!S.sync || !S.sync.checked_at) return "";
     var n = S.sync.count || 0;
-    return '<a href="#sync" class="banner ' + (n ? "" : "info") + '" style="display:block;text-decoration:none;color:inherit">' + (n ? "⚠️ " : "✓ ") + t("sync_banner", { n: n, t: syncTime() }) + " →</a>";
+    return '<a href="#sync" class="banner ' + (n ? "" : "info") + '" style="display:block;text-decoration:none;color:inherit">' + (n ? "⚠️ " : "✓ ") + t("sync_banner", { n: n, t: syncTime() }).replace(t("sync_diff"), plural(n)) + " →</a>";
   }
   function syncItem(x) {
     var who = x.client_id ? '<a href="#client/' + x.client_id + '"><b>' + esc(x.client) + "</b></a>" : "<b>" + esc(x.name || x.client || "") + "</b>";
@@ -567,7 +586,7 @@
       return api("/api/client/" + m[1]).then(function (c) { current = c; main.className = "appv"; main.innerHTML = viewClient(c); }).catch(function () { location.hash = "#clients"; });
     }
     current = null;
-    if (!WEB && H() && H().has(h)) {
+    if (!WEB && H() && H().has(h) && (!CLOUD || BASE.indexOf(h) >= 0 || h === "search")) {
       renderChrome(h); main.className = "hubv"; H().show(h);
       if (h === "search") { var sc = searchClients(), hr = main.querySelector(".hero"); if (sc && hr) hr.insertAdjacentHTML("afterend", sc); }
       if (qm) H().openQ(qm[1]);
@@ -581,10 +600,12 @@
   if (H()) H().onload(function () { if (S.boot && $("#main").classList.contains("hubv")) renderChrome(document.body.getAttribute("data-view") || "home"); });
   function byId(id) { return S.clients.filter(function (c) { return c.id === +id; })[0]; }
   document.addEventListener("click", function (e) {
-    var el = e.target.closest("[data-close],[data-scope],[data-tscope],[data-tcol],[data-done],[data-tpl],[data-ask],[data-move],[data-open],[data-nodate],[data-new],[data-pstage],[data-tlang],[data-copy],[data-copymsg],[data-q],[data-tplclear],[data-chatclear],[data-stageok],[data-editc],[data-mic],[data-syncrun],[data-syncgrp],[data-tst],[data-amic]");
+    if (e.target.closest(".morelist .nav")) closeSheet();
+    var el = e.target.closest("[data-close],[data-scope],[data-tscope],[data-tcol],[data-done],[data-tpl],[data-ask],[data-move],[data-open],[data-nodate],[data-new],[data-pstage],[data-tlang],[data-copy],[data-copymsg],[data-q],[data-tplclear],[data-chatclear],[data-stageok],[data-editc],[data-mic],[data-syncrun],[data-syncgrp],[data-tst],[data-amic],[data-more]");
     if (!el) return;
     var d = el.dataset;
     if ("close" in d) return closeSheet();
+    if (d.more) { e.preventDefault(); var v = document.body.getAttribute("data-view"); return openSheet('<h2>' + esc(nv("more")) + '</h2><div class="morelist">' + (S.navRest || []).map(function (id) { return navItem(id, v, 0); }).join("") + "</div>"); }
     if (d.mic) return toggleMic(el);
     if ("syncrun" in d) { S.syncBusy = true; render(); return api("/api/sync/run", {}).then(function () { toast(t("sync_started")); setTimeout(pollSync, 4000); setTimeout(pollSync, 15000); }); }
     if ("amic" in d) return askMic(el);
@@ -627,14 +648,25 @@
     if (e.key === "Enter" && !e.shiftKey && e.target.id === "askText") { e.preventDefault(); $("#ask").requestSubmit(); }
   });
   $("#langBtn").onchange = function () { S.lang = this.value; store.set("lang", S.lang); render(); };
-  $("#userBtn").onclick = sheetUser;
+  $("#userBtn").onclick = function () {
+    if (!CLOUD) return sheetUser();
+    var p = me();  // в онлайн-версии человек = почта входа, переключать нельзя
+    openSheet("<h2>" + esc(p ? L(p.name) : "") + '</h2><p class="muted">' + esc((S.cloud && S.cloud.email) || "") + '</p><a class="btn" href="/cdn-cgi/access/logout">' + esc(nv("logout")) + "</a>");
+  };
+  function applyCloud(c) {
+    S.cloud = c; S.user = c.person;
+    TABS = TABS.filter(function (x) { return c.sections.indexOf(x) >= 0; });
+    BASE = BASE.filter(function (x) { return c.sections.indexOf(x) >= 0; });
+    WORK = ["home"].concat(TABS);
+    document.documentElement.classList.add("cloud");
+  }
   window.addEventListener("hashchange", function () { closeSheet(); if (location.hash !== "#search") window.scrollTo(0, 0); if (S.boot) render(); });
   $("#fab").addEventListener("click", function () { reload().then(function () { S.tasks = null; pollSync(); render(); toast("↻ " + nv("refresh")); }); });
 
   // ?user=margarita — открыть сразу от имени человека (закладка на телефоне); сохраняется в этом браузере
-  try { var qu = new URLSearchParams(location.search).get("user"); if (qu && /^[a-z]{2,20}$/.test(qu)) { S.user = qu; store.set("user", qu); } } catch (e) {}
-  api("/api/boot").then(function (b) { S.boot = b; S.today = b.today; var vv = document.getElementById("ver"); if (vv) vv.textContent = "v" + b.version; document.title = "OM SPACE App v" + b.version; return reload(); }).then(function () {
+  if (!CLOUD) try { var qu = new URLSearchParams(location.search).get("user"); if (qu && /^[a-z]{2,20}$/.test(qu)) { S.user = qu; store.set("user", qu); } } catch (e) {}
+  api("/api/boot").then(function (b) { S.boot = b; S.today = b.today; var vv = document.getElementById("ver"); if (vv) vv.textContent = "v" + b.version; document.title = "OM SPACE App v" + b.version; if (CLOUD && b.cloud) applyCloud(b.cloud); return reload(); }).then(function () {
     render(); pollSync(); setInterval(pollSync, 30000);
-    if (!S.user) { S.user = "margarita"; reload().then(render).then(sheetUser); }
+    if (!S.user && !CLOUD) { S.user = "margarita"; reload().then(render).then(sheetUser); }
   }).catch(function () { $("#main").innerHTML = '<p class="loading">Сервер не відповідає. Запустіть застосунок ще раз.</p>'; });
 })();

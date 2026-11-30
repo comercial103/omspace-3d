@@ -137,4 +137,11 @@ body[data-view=assistant] .fab{display:none}
 .head-line h1{font-size:21px}
 .appv .hero .actions{flex-wrap:wrap;overflow:visible;margin-right:0;padding-right:0}
 .fab{font-size:0}
+.side .nav.xm,.side .sep{display:none}
 }
+.side .nav.more{display:none}
+@media (max-width:760px){.side .nav.more{display:flex}}
+.morelist{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+.morelist .nav{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 4px;border-radius:14px;background:rgba(255,255,255,.05);text-decoration:none;color:inherit;font-size:12px;text-align:center}
+.morelist .nav.on{background:rgba(255,255,255,.14)}
+.morelist .nav i{font-style:normal;font-size:22px}
