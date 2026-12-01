@@ -1533,10 +1533,10 @@ const BTN = [['orbit', 'Orbit'], ['walk', 'Walk'], '|', ['map', 'Map'], ['cut', 
 function arOpen(platform) { const base = location.href.replace(/[#?].*$/, '').replace(/[^/]*$/, '');
   if (platform === 'ios' && IOS) { const a = document.createElement('a'); a.rel = 'ar'; a.href = base + AR.usdz; a.appendChild(document.createElement('img')); document.body.appendChild(a); a.click(); a.remove(); return; }
   if (platform === 'ios') {
-    const a=document.createElement('a'); a.href=base+AR.usdz; a.download=AR.usdz; a.click(); return;
+    const a=document.createElement('a'); a.href=base+AR.usdz; a.download=AR.usdz.split("?")[0]; a.click(); return;
   }
   if (!ANDR) {
-    const a=document.createElement('a'); a.href=base+AR.glb; a.download=AR.glb; a.click(); return;
+    const a=document.createElement('a'); a.href=base+AR.glb; a.download=AR.glb.split("?")[0]; a.click(); return;
   }
   if (location.protocol !== 'https:') { alert('AR opens from the https link of this page.'); return; }
   location.href = 'intent://arvr.google.com/scene-viewer/1.0?file=' + encodeURIComponent(base + AR.glb) + '&mode=ar_preferred&title=' + encodeURIComponent(AR.title)
