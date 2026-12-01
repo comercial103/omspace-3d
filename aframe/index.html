@@ -1690,4 +1690,5 @@ canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); say('The 
 const L = $('#load'); L.style.opacity = 0; setTimeout(() => L.style.display = 'none', 750);
 })().catch(e => { document.querySelector('#lt').textContent = 'Error: ' + (e && e.message || e); });
 </script>
+<div id="dl" style="position:fixed;left:14px;bottom:14px;z-index:5;padding:7px 12px;border-radius:12px;background:rgba(255,255,255,.85);border:1px solid rgba(20,30,35,.12);font:12px -apple-system,Segoe UI,Roboto,Arial,sans-serif;color:#1d2327">Download model: <a href="omspace-aframe.glb?v=2026-11-29" download="omspace-aframe.glb" style="color:#0e6b7c">GLB</a> · <a href="omspace-aframe.usdz?v=2026-11-29" download="omspace-aframe.usdz" style="color:#0e6b7c">USDZ</a></div>
 </body></html>
