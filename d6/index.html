@@ -305,7 +305,7 @@ p.textContent=(n>0?Math.min(99,Math.floor(n*100/T))+' %  ·  ':'')+t;},250);})()
  "_how": "D6 v21 02.12: site as D7-D10 (stone path, 11 lanterns, deck + sofa set + fire table, beds) + wardrobe clothes on hangers (T-287) | META of Dome D6 v20 for the unified template (page shell 1.5.7 + make_page_v09 + dome_page_v2). Values 1:1 from the published v19 page META; nature = template; hull fitted to the dome glass. make_page_v20.py, 3D FACTORY 02.12.2026.",
  "model": "Dome D6",
  "area": "31 m²",
- "ver": "v32",
+ "ver": "v33",
  "ar": {"usdz": "dome-d6.usdz?v=v19", "glb": "dome-d6.glb?v=v19", "title": "OMSPACE Dome D6", "version": "v19"},
  "start_view": "Overview",
  "cutH": 2.2,
@@ -4986,7 +4986,7 @@ window.__qa = {template: META.template, META, AR, go: goView, cutAt: () => cut.c
   endTween: () => { if (tween) { tween.t = 1; camera.position.copy(tween.p1); orbit.target.copy(tween.q1); tween = null; orbit.update(); dirty(); } },
   walkTo: (x, z, yaw, pitch) => { if (S.mode !== 'walk') setMode('walk'); walk.yaw = yaw || 0; walk.pitch = pitch || 0; feetY = floorAt(x, z); camera.position.set(x, feetY + walk.eye, z); camera.rotation.set(walk.pitch, walk.yaw, 0); dirty(); },
   info: () => ({tris: renderer.info.render.triangles, calls: renderer.info.render.calls}), ready: false};
-// ================= D6 v32 patch (03.12.2026)
+// ================= D6 v33 patch (03.12.2026)
 {
 /* D6 v32 (03.12.2026) = v31 + ONE point edit of Artem (R-134 «дырявая крыша»), everything else frozen:
      the white inner lining of the two blind walls stood a few mm above the roof glass at the nodes of the arch edge and showed from outside as small white pieces - p09 H1 lowers only those lining vertices under the glass. p09 H2, same places: one short seam strip is stretched to its node (back wall, top node) and black mullion tops that stood above the glass go under it. Glass, seams, frame, walls, interior are NOT touched.
@@ -5313,6 +5313,20 @@ step('A14', () => { const pic = node('omspace_landscape_framed_2'), wb = node('w
   const b = boxOf(pic); if (best !== null) shiftN(pic, best - (b.min.x + b.max.x) / 2, FL + 1.32 - b.min.y, 0);
   let s = 0; const sp = node('lib_socket_plates'), sb = new T.Box3(); sp.traverse(me => { if (!me.isMesh) return; sb.setFromObject(me); if (sb.min.z < -2.5 && sb.min.y > .9) { me.position.y -= (sb.min.y + sb.max.y) / 2 - (FL + .30); me.updateMatrixWorld(true); s++; } });
   return 'posts at x ' + u.map(f2).join(' ') + ' | picture ' + bstr(boxOf(pic)) + ' | socket parts lowered ' + s; });
+// v33 / R-135 (Artem 03.12: the socket behind the desk hangs in the air): the socket plate behind the desk goes onto the wall, flush.
+// Only the 3 parts of this one socket move, only along z; nothing else is touched.
+step('S33', () => { const sp = node('lib_socket_plates'); root.updateMatrixWorld(true); const sb = new T.Box3(), g = []; let pb = null;
+  sp.traverse(me => { if (!me.isMesh) return; sb.setFromObject(me); if (sb.min.z < -2.5) { g.push(me); if (/porcelain/.test(me.material.name)) pb = sb.clone(); } });
+  if (g.length !== 3 || !pb) throw new Error('socket parts ' + g.length);
+  const wl = []; node('wall_glass_back').traverse(m => { if (m.isMesh && m.material.name === 'wall_lining') wl.push(m); });
+  const rc = new T.Raycaster(new T.Vector3((pb.min.x + pb.max.x) / 2, (pb.min.y + pb.max.y) / 2, pb.max.z + .05), new T.Vector3(0, 0, -1), 0, 1), h = rc.intersectObjects(wl, false);
+  if (!h.length) throw new Error('no wall behind the socket'); const wz = h[0].point.z, dz = (wz - .0005) - pb.min.z;
+  if (!(dz < -.02 && dz > -.3)) throw new Error('unexpected shift ' + dz);
+  for (const me of g) { me.position.z += dz; me.updateMatrixWorld(true); }
+  let nb = null; for (const me of g) if (/porcelain/.test(me.material.name)) nb = new T.Box3().setFromObject(me);
+  if (Math.abs(nb.min.z - (wz - .0005)) > .001 || Math.abs(nb.min.x - pb.min.x) > 1e-4 || Math.abs(nb.min.y - pb.min.y) > 1e-4) throw new Error('socket is not on the wall');
+  V27.socket33 = { wall_z: wz, moved_mm: Math.round(-dz * 1000), back_z: nb.min.z, front_z: nb.max.z, x: [nb.min.x, nb.max.x], y: [nb.min.y, nb.max.y] };
+  return '3 parts of the socket behind the desk moved ' + Math.round(-dz * 1000) + ' mm to the wall (wall z ' + wz.toFixed(3) + ', plate back z ' + nb.min.z.toFixed(4) + ')'; });
 // ================================================================ BATHROOM AND SHOWER (D7, A9, A10, B9, B11; R-085, R-097, R-098, R-111, R-113)
 step('BATH', () => { const mk = (w, h, base, f) => { const c = canvas(w, h), x = c.getContext('2d'); x.fillStyle = base; x.fillRect(0, 0, w, h); f(x, w, h); const t = new T.CanvasTexture(c); t.encoding = T.sRGBEncoding; t.wrapS = t.wrapT = T.RepeatWrapping; t.anisotropy = ANISO; return t; };
   // travertine-like slab 1.2 x 1.2 m: soft horizontal veins, one fine joint
