@@ -1,0 +1,1653 @@
+{
+ "tool": "build_lite.py 1.0",
+ "source": "/Users/user/Desktop/OM SPACE/Products/OM DOMES/D6/3D model/v35/site/d6/index.html",
+ "source_bytes": 44692368,
+ "source_sha256": "ecc9d321585a8a3eebbcc5863eca0f7a2a00ccb02e39d1e67b77bb666207871c",
+ "files": {
+  "index.html": {
+   "bytes": 2039815,
+   "sha256": "dff71db926e1dd48c3bd6bea50db07254303428efbcf819cea1fe45173517002",
+   "gzip_transfer_estimate": 1055574
+  },
+  "model.lite.bin": {
+   "bytes": 15532883
+  },
+  "env.lite.bin": {
+   "bytes": 3723012
+  }
+ },
+ "parts": {
+  "glb": {
+   "file": "model.lite.bin",
+   "bytes": 15532883,
+   "sha256": "4cd2b406f81090dcdd42aa8263f07a0c1c745483563f9815c09268f46e527b94",
+   "hq_embedded_bytes": 36473544,
+   "hq_glb_bytes": 40253272,
+   "hq_glb_sha256": "4ad743aef7be6294f3e4e035af11e62e9cee6b5ead96c60a5ce72b483cc6019b",
+   "lite_glb_bytes": 40252740,
+   "lite_glb_sha256": "619747ac88928b7454afa89bf7f160f846fdb25cceee3418fea730772143a0d6",
+   "geometry_equal_to_hq": true,
+   "dropped_copy_of_surroundings": {
+    "node": "nat_envlib",
+    "nodes": 15,
+    "meshes": 14,
+    "triangles": 144365,
+    "geometry_bytes_zeroed": 4423185,
+    "textures": 25,
+    "texture_bytes": 2060853
+   },
+   "filter_bytes": {
+    "raw": 6544137,
+    "delta_planes": 26486464,
+    "planes": 1691102
+   },
+   "textures": {
+    "count": 82,
+    "webp": 44,
+    "before": 3104478,
+    "after": 2081136,
+    "rows": [
+     {
+      "i": 0,
+      "name": "lvt_n",
+      "mime": "image/jpeg",
+      "bytes": 11339,
+      "action": "webp",
+      "size": [
+       512,
+       512
+      ],
+      "new_bytes": 6644,
+      "new_size": [
+       512,
+       512
+      ],
+      "data": true,
+      "alpha": false
+     },
+     {
+      "i": 1,
+      "name": "oak",
+      "mime": "image/jpeg",
+      "bytes": 38889,
+      "action": "webp",
+      "size": [
+       512,
+       512
+      ],
+      "new_bytes": 19622,
+      "new_size": [
+       512,
+       512
+      ],
+      "data": false,
+      "alpha": false
+     },
+     {
+      "i": 2,
+      "name": "grain_n",
+      "mime": "image/jpeg",
+      "bytes": 32834,
+      "action": "kept (WebP saves < 15 %)",
+      "size": [
+       256,
+       256
+      ]
+     },
+     {
+      "i": 3,
+      "name": "weave_n",
+      "mime": "image/jpeg",
+      "bytes": 10578,
+      "action": "kept (WebP saves < 15 %)",
+      "size": [
+       128,
+       128
+      ]
+     },
+     {
+      "i": 4,
+      "name": "textile colour",
+      "mime": "image/png",
+      "bytes": 11879,
+      "action": "webp",
+      "size": [
+       128,
+       128
+      ],
+      "new_bytes": 794,
+      "new_size": [
+       128,
+       128
+      ],
+      "data": false,
+      "alpha": false
+     },
+     {
+      "i": 5,
+      "name": "textile normal",
+      "mime": "image/png",
+      "bytes": 505,
+      "action": "kept (WebP saves < 15 %)",
+      "size": [
+       128,
+       128
+      ]
+     },
+     {
+      "i": 6,
+      "name": "plaster_n",
+      "mime": "image/jpeg",
+      "bytes": 42278,
+      "action": "kept (WebP saves < 15 %)",
+      "size": [
+       512,
+       512
+      ]
+     },
+     {
+      "i": 7,
+      "name": "potted_plant_04_diff_1k",
+      "mime": "image/jpeg",
+      "bytes": 54461,
+      "action": "webp",
+      "size": [
+       512,
+       512
+      ],
+      "new_bytes": 37004,
+      "new_size": [
+       512,
+       512
+      ],
+      "data": false,
+      "alpha": false
+     },
+     {
+      "i": 8,
+      "name": "grass",
+      "mime": "image/jpeg",
+      "bytes": 275940,
+      "action": "kept (WebP saves < 15 %)",
+      "size": [
+       1024,
+       1024
+      ]
+     },
+     {
+      "i": 9,
+      "name": "whitewash_ply.jpg",
+      "mime": "image/jpeg",
+      "bytes": 65447,
+      "action": "webp",
+      "size": [
+       1024,
+       1024
+      ],
+      "new_bytes": 7298,
+      "new_size": [
+       1024,
+       1024
+      ],
+      "data": false,
+      "alpha": false
+     },
+     {
+      "i": 10,
+      "name": "birch_ply.jpg",
+      "mime": "image/jpeg",
+      "bytes": 97164,
+      "action": "webp",
+      "size": [
+       1024,
+       1024
+      ],
+      "new_bytes": 17230,
+      "new_size": [
+       1024,
+       1024
+      ],
+      "data": false,
+      "alpha": false
+     },
+     {
+      "i": 11,
+      "name": "oak_light_floor.jpg",
+      "mime": "image/jpeg",
+      "bytes": 71430,
+      "action": "webp",
+      "size": [
+       1024,
+       1024
+      ],
+      "new_bytes": 7276,
+      "new_size": [
+       1024,
+       1024
+      ],
+      "data": false,
+      "alpha": false
+     },
+     {
+      "i": 12,
+      "name": "tile_light_v17.jpg",
+      "mime": "image/jpeg",
+      "bytes": 74981,
+      "action": "webp",
+      "size": [
+       1024,
+       1024
+      ],
+      "new_bytes": 18144,
+      "new_size": [
+       1024,
+       1024
+      ],
+      "data": false,
+      "alpha": false
+     },
+     {
+      "i": 13,
+      "name": "microcement_light.jpg",
+      "mime": "image/jpeg",
+      "bytes": 57622,
+      "action": "webp",
+      "size": [
+       1024,
+       1024
+      ],
+      "new_bytes": 11394,
+      "new_size": [
+       1024,
+       1024
+      ],
+      "data": false,
+      "alpha": false
+     },
+     {
+      "i": 14,
+      "name": "pillow_defaultMat.jpg",
+      "mime": "image/jpeg",
+      "bytes": 28810,
+      "action": "webp",
+      "size": [
+       512,
+       512
+      ],
+      "new_bytes": 18742,
+      "new_size": [
+       512,
+       512
+      ],
+      "data": false,
+      "alpha": false
+     },
+     {
+      "i": 15,
+      "name": "pillow_defaultMat_n.jpg",
+      "mime": "image/jpeg",
+      "bytes": 49312,
+      "action": "kept (WebP saves < 15 %)",
+      "size": [
+       512,
+       512
+      ]
+     },
+     {
+      "i": 16,
+      "name": "bath_towel_Towel.jpg",
+      "mime": "image/jpeg",
+      "bytes": 16605,
+      "action": "webp",
+      "size": [
+       512,
+       512
+      ],
+      "new_bytes": 5472,
+      "new_size": [
+       512,
+       512
+      ],
+      "data": false,
+      "alpha": false
+     },
+     {
+      "i": 17,
+      "name": "bath_rolled_Scene_-_Root.jpg",
+      "mime": "image/jpeg",
+      "bytes": 28436,
+      "action": "webp",
+      "size": [
+       512,
+       512
+      ],
+      "new_bytes": 16938,
+      "new_size": [
+       512,
+       512
+      ],
+      "data": false,
+      "alpha": false
+     },
+     {
+      "i": 18,
+      "name": "unused",
+      "mime": "image/png",
+      "bytes": 69,
+      "action": "placeholder (surroundings copy)",
+      "size": [
+       1,
+       1
+      ]
+     },
+     {
+      "i": 19,
+      "name": "unused",
+      "mime": "image/png",
+      "bytes": 69,
+      "action": "placeholder (surroundings copy)",
+      "size": [
+       1,
+       1
+      ]
+     },
+     {
+      "i": 20,
+      "name": "unused",
+      "mime": "image/png",
+      "bytes": 69,
+      "action": "placeholder (surroundings copy)",
+      "size": [
+       1,
+       1
+      ]
+     },
+     {
+      "i": 21,
+      "name": "unused",
+      "mime": "image/png",
+      "bytes": 69,
+      "action": "placeholder (surroundings copy)",
+      "size": [
+       1,
+       1
+      ]
+     },
+     {
+      "i": 22,
+      "name": "unused",
+      "mime": "image/png",
+      "bytes": 69,
+      "action": "placeholder (surroundings copy)",
+      "size": [
+       1,
+       1
+      ]
+     },
+     {
+      "i": 23,
+      "name": "unused",
+      "mime": "image/png",
+      "bytes": 69,
+      "action": "placeholder (surroundings copy)",
+      "size": [
+       1,
+       1
+      ]
+     },
+     {
+      "i": 24,
+      "name": "unused",
+      "mime": "image/png",
+      "bytes": 69,
+      "action": "placeholder (surroundings copy)",
+      "size": [
+       1,
+       1
+      ]
+     },
+     {
+      "i": 25,
+      "name": "unused",
+      "mime": "image/png",
+      "bytes": 69,
+      "action": "placeholder (surroundings copy)",
+      "size": [
+       1,
+       1
+      ]
+     },
+     {
+      "i": 26,
+      "name": "unused",
+      "mime": "image/png",
+      "bytes": 69,
+      "action": "placeholder (surroundings copy)",
+      "size": [
+       1,
+       1
+      ]
+     },
+     {
+      "i": 27,
+      "name": "unused",
+      "mime": "image/png",
+      "bytes": 69,
+      "action": "placeholder (surroundings copy)",
+      "size": [
+       1,
+       1
+      ]
+     },
+     {
+      "i": 28,
+      "name": "unused",
+      "mime": "image/png",
+      "bytes": 69,
+      "action": "placeholder (surroundings copy)",
+      "size": [
+       1,
+       1
+      ]
+     },
+     {
+      "i": 29,
+      "name": "unused",
+      "mime": "image/png",
+      "bytes": 69,
+      "action": "placeholder (surroundings copy)",
+      "size": [
+       1,
+       1
+      ]
+     },
+     {
+      "i": 30,
+      "name": "unused",
+      "mime": "image/png",
+      "bytes": 69,
+      "action": "placeholder (surroundings copy)",
+      "size": [
+       1,
+       1
+      ]
+     },
+     {
+      "i": 31,
+      "name": "unused",
+      "mime": "image/png",
+      "bytes": 69,
+      "action": "placeholder (surroundings copy)",
+      "size": [
+       1,
+       1
+      ]
+     },
+     {
+      "i": 32,
+      "name": "unused",
+      "mime": "image/png",
+      "bytes": 69,
+      "action": "placeholder (surroundings copy)",
+      "size": [
+       1,
+       1
+      ]
+     },
+     {
+      "i": 33,
+      "name": "unused",
+      "mime": "image/png",
+      "bytes": 69,
+      "action": "placeholder (surroundings copy)",
+      "size": [
+       1,
+       1
+      ]
+     },
+     {
+      "i": 34,
+      "name": "unused",
+      "mime": "image/png",
+      "bytes": 69,
+      "action": "placeholder (surroundings copy)",
+      "size": [
+       1,
+       1
+      ]
+     },
+     {
+      "i": 35,
+      "name": "unused",
+      "mime": "image/png",
+      "bytes": 69,
+      "action": "placeholder (surroundings copy)",
+      "size": [
+       1,
+       1
+      ]
+     },
+     {
+      "i": 36,
+      "name": "unused",
+      "mime": "image/png",
+      "bytes": 69,
+      "action": "placeholder (surroundings copy)",
+      "size": [
+       1,
+       1
+      ]
+     },
+     {
+      "i": 37,
+      "name": "unused",
+      "mime": "image/png",
+      "bytes": 69,
+      "action": "placeholder (surroundings copy)",
+      "size": [
+       1,
+       1
+      ]
+     },
+     {
+      "i": 38,
+      "name": "unused",
+      "mime": "image/png",
+      "bytes": 69,
+      "action": "placeholder (surroundings copy)",
+      "size": [
+       1,
+       1
+      ]
+     },
+     {
+      "i": 39,
+      "name": "unused",
+      "mime": "image/png",
+      "bytes": 69,
+      "action": "placeholder (surroundings copy)",
+      "size": [
+       1,
+       1
+      ]
+     },
+     {
+      "i": 40,
+      "name": "unused",
+      "mime": "image/png",
+      "bytes": 69,
+      "action": "placeholder (surroundings copy)",
+      "size": [
+       1,
+       1
+      ]
+     },
+     {
+      "i": 41,
+      "name": "unused",
+      "mime": "image/png",
+      "bytes": 69,
+      "action": "placeholder (surroundings copy)",
+      "size": [
+       1,
+       1
+      ]
+     },
+     {
+      "i": 42,
+      "name": "unused",
+      "mime": "image/png",
+      "bytes": 69,
+      "action": "placeholder (surroundings copy)",
+      "size": [
+       1,
+       1
+      ]
+     },
+     {
+      "i": 43,
+      "name": "lib_fruit-bowl_Apple_PBR",
+      "mime": "image/jpeg",
+      "bytes": 45147,
+      "action": "webp",
+      "size": [
+       512,
+       512
+      ],
+      "new_bytes": 22696,
+      "new_size": [
+       512,
+       512
+      ],
+      "data": false,
+      "alpha": false
+     },
+     {
+      "i": 44,
+      "name": "lib_fruit-bowl_Banana_PBR",
+      "mime": "image/jpeg",
+      "bytes": 36566,
+      "action": "webp",
+      "size": [
+       512,
+       512
+      ],
+      "new_bytes": 16596,
+      "new_size": [
+       512,
+       512
+      ],
+      "data": false,
+      "alpha": false
+     },
+     {
+      "i": 45,
+      "name": "lib_fruit-bowl_None",
+      "mime": "image/jpeg",
+      "bytes": 39265,
+      "action": "webp",
+      "size": [
+       512,
+       512
+      ],
+      "new_bytes": 16498,
+      "new_size": [
+       512,
+       512
+      ],
+      "data": false,
+      "alpha": false
+     },
+     {
+      "i": 46,
+      "name": "lib_fruit-bowl_None_sf66_4_7c_jpg",
+      "mime": "image/jpeg",
+      "bytes": 83217,
+      "action": "webp",
+      "size": [
+       512,
+       512
+      ],
+      "new_bytes": 57314,
+      "new_size": [
+       512,
+       512
+      ],
+      "data": false,
+      "alpha": false
+     },
+     {
+      "i": 47,
+      "name": "lib_fruit-bowl_Kiwi_PBR",
+      "mime": "image/jpeg",
+      "bytes": 42017,
+      "action": "webp",
+      "size": [
+       512,
+       512
+      ],
+      "new_bytes": 23438,
+      "new_size": [
+       512,
+       512
+      ],
+      "data": false,
+      "alpha": false
+     },
+     {
+      "i": 48,
+      "name": "lib_fruit-bowl_Mandarin_Orange_PBR",
+      "mime": "image/jpeg",
+      "bytes": 48144,
+      "action": "webp",
+      "size": [
+       512,
+       512
+      ],
+      "new_bytes": 24806,
+      "new_size": [
+       512,
+       512
+      ],
+      "data": false,
+      "alpha": false
+     },
+     {
+      "i": 49,
+      "name": "lib_fruit-bowl_Peach_PBR",
+      "mime": "image/jpeg",
+      "bytes": 34880,
+      "action": "webp",
+      "size": [
+       512,
+       512
+      ],
+      "new_bytes": 15400,
+      "new_size": [
+       512,
+       512
+      ],
+      "data": false,
+      "alpha": false
+     },
+     {
+      "i": 50,
+      "name": "lib_fruit-bowl_Pomegranate_PBR",
+      "mime": "image/jpeg",
+      "bytes": 37899,
+      "action": "webp",
+      "size": [
+       512,
+       512
+      ],
+      "new_bytes": 18168,
+      "new_size": [
+       512,
+       512
+      ],
+      "data": false,
+      "alpha": false
+     },
+     {
+      "i": 51,
+      "name": "mandala_baked",
+      "mime": "image/jpeg",
+      "bytes": 251662,
+      "action": "kept (hero texture)",
+      "size": [
+       2048,
+       1152
+      ]
+     },
+     {
+      "i": 52,
+      "name": "path_flagstone",
+      "mime": "image/jpeg",
+      "bytes": 53008,
+      "action": "webp",
+      "size": [
+       512,
+       512
+      ],
+      "new_bytes": 33044,
+      "new_size": [
+       512,
+       512
+      ],
+      "data": false,
+      "alpha": false
+     },
+     {
+      "i": 53,
+      "name": "lib_outdoor-sofa-set_Coushins",
+      "mime": "image/jpeg",
+      "bytes": 91704,
+      "action": "webp",
+      "size": [
+       1024,
+       1024
+      ],
+      "new_bytes": 28398,
+      "new_size": [
+       1024,
+       1024
+      ],
+      "data": false,
+      "alpha": false
+     },
+     {
+      "i": 54,
+      "name": "lib_outdoor-sofa-set_plywood_4k",
+      "mime": "image/jpeg",
+      "bytes": 167711,
+      "action": "webp",
+      "size": [
+       1024,
+       1024
+      ],
+      "new_bytes": 71988,
+      "new_size": [
+       1024,
+       1024
+      ],
+      "data": false,
+      "alpha": false
+     },
+     {
+      "i": 55,
+      "name": "garden_mulch",
+      "mime": "image/jpeg",
+      "bytes": 50316,
+      "action": "webp",
+      "size": [
+       512,
+       512
+      ],
+      "new_bytes": 28342,
+      "new_size": [
+       512,
+       512
+      ],
+      "data": false,
+      "alpha": false
+     },
+     {
+      "i": 56,
+      "name": "lib_hanger-pants_Pants",
+      "mime": "image/jpeg",
+      "bytes": 27152,
+      "action": "webp",
+      "size": [
+       512,
+       512
+      ],
+      "new_bytes": 9202,
+      "new_size": [
+       512,
+       512
+      ],
+      "data": false,
+      "alpha": false
+     },
+     {
+      "i": 57,
+      "name": "lib_sneakers-white_cons_mat_nologo",
+      "mime": "image/jpeg",
+      "bytes": 41809,
+      "action": "webp",
+      "size": [
+       512,
+       512
+      ],
+      "new_bytes": 30828,
+      "new_size": [
+       512,
+       512
+      ],
+      "data": false,
+      "alpha": false
+     },
+     {
+      "i": 58,
+      "name": "lib_armchair-modern_Base",
+      "mime": "image/jpeg",
+      "bytes": 54786,
+      "action": "webp",
+      "size": [
+       512,
+       512
+      ],
+      "new_bytes": 35356,
+      "new_size": [
+       512,
+       512
+      ],
+      "data": false,
+      "alpha": false
+     },
+     {
+      "i": 59,
+      "name": "lib_chinese-tea-table_chinese_tea_table",
+      "mime": "image/jpeg",
+      "bytes": 35799,
+      "action": "webp",
+      "size": [
+       512,
+       512
+      ],
+      "new_bytes": 15006,
+      "new_size": [
+       512,
+       512
+      ],
+      "data": false,
+      "alpha": false
+     },
+     {
+      "i": 60,
+      "name": "lib_tea-set-japanese_Material_001",
+      "mime": "image/jpeg",
+      "bytes": 20090,
+      "action": "webp",
+      "size": [
+       512,
+       256
+      ],
+      "new_bytes": 9422,
+      "new_size": [
+       512,
+       256
+      ],
+      "data": false,
+      "alpha": false
+     },
+     {
+      "i": 61,
+      "name": "lib_tea-set-japanese_Material_003",
+      "mime": "image/jpeg",
+      "bytes": 51553,
+      "action": "kept (WebP saves < 15 %)",
+      "size": [
+       512,
+       256
+      ]
+     },
+     {
+      "i": 62,
+      "name": "lib_tea-set-japanese_Material_004",
+      "mime": "image/jpeg",
+      "bytes": 19137,
+      "action": "webp",
+      "size": [
+       512,
+       256
+      ],
+      "new_bytes": 8972,
+      "new_size": [
+       512,
+       256
+      ],
+      "data": false,
+      "alpha": false
+     },
+     {
+      "i": 63,
+      "name": "lib_clay-teapot-accessories_material",
+      "mime": "image/jpeg",
+      "bytes": 12185,
+      "action": "webp",
+      "size": [
+       512,
+       512
+      ],
+      "new_bytes": 3982,
+      "new_size": [
+       512,
+       512
+      ],
+      "data": false,
+      "alpha": false
+     },
+     {
+      "i": 64,
+      "name": "lib_clay-teapot-accessories_procwood1",
+      "mime": "image/jpeg",
+      "bytes": 36901,
+      "action": "webp",
+      "size": [
+       512,
+       512
+      ],
+      "new_bytes": 16160,
+      "new_size": [
+       512,
+       512
+      ],
+      "data": false,
+      "alpha": false
+     },
+     {
+      "i": 65,
+      "name": "lib_clay-teapot-accessories_spoon1",
+      "mime": "image/jpeg",
+      "bytes": 20841,
+      "action": "webp",
+      "size": [
+       512,
+       512
+      ],
+      "new_bytes": 7094,
+      "new_size": [
+       512,
+       512
+      ],
+      "data": false,
+      "alpha": false
+     },
+     {
+      "i": 66,
+      "name": "lib_clay-teapot-accessories_teapot",
+      "mime": "image/jpeg",
+      "bytes": 20522,
+      "action": "webp",
+      "size": [
+       512,
+       512
+      ],
+      "new_bytes": 9002,
+      "new_size": [
+       512,
+       512
+      ],
+      "data": false,
+      "alpha": false
+     },
+     {
+      "i": 67,
+      "name": "lib_tetsubin-cast-iron_1001",
+      "mime": "image/jpeg",
+      "bytes": 25162,
+      "action": "webp",
+      "size": [
+       512,
+       512
+      ],
+      "new_bytes": 12264,
+      "new_size": [
+       512,
+       512
+      ],
+      "data": false,
+      "alpha": false
+     },
+     {
+      "i": 68,
+      "name": "omspace_mandala_carved_gold",
+      "mime": "image/jpeg",
+      "bytes": 267113,
+      "action": "kept (hero texture)",
+      "size": [
+       2048,
+       1152
+      ]
+     },
+     {
+      "i": 69,
+      "name": "omspace_mandala_carved_normal",
+      "mime": "image/jpeg",
+      "bytes": 121796,
+      "action": "kept (hero texture)",
+      "size": [
+       1024,
+       576
+      ]
+     },
+     {
+      "i": 70,
+      "name": "omspace_foot_plate",
+      "mime": "image/jpeg",
+      "bytes": 24503,
+      "action": "webp",
+      "size": [
+       512,
+       384
+      ],
+      "new_bytes": 5994,
+      "new_size": [
+       512,
+       384
+      ],
+      "data": false,
+      "alpha": false
+     },
+     {
+      "i": 71,
+      "name": "rug_lounge",
+      "mime": "image/jpeg",
+      "bytes": 16038,
+      "action": "webp",
+      "size": [
+       256,
+       384
+      ],
+      "new_bytes": 6842,
+      "new_size": [
+       256,
+       384
+      ],
+      "data": false,
+      "alpha": false
+     },
+     {
+      "i": 72,
+      "name": "rug_bed_left",
+      "mime": "image/jpeg",
+      "bytes": 16034,
+      "action": "webp",
+      "size": [
+       256,
+       384
+      ],
+      "new_bytes": 6640,
+      "new_size": [
+       256,
+       384
+      ],
+      "data": false,
+      "alpha": false
+     },
+     {
+      "i": 73,
+      "name": "rug_bed_right",
+      "mime": "image/jpeg",
+      "bytes": 6640,
+      "action": "kept (WebP saves < 15 %)",
+      "size": [
+       256,
+       384
+      ]
+     },
+     {
+      "i": 74,
+      "name": "omspace_pouf_woven",
+      "mime": "image/jpeg",
+      "bytes": 70609,
+      "action": "webp",
+      "size": [
+       512,
+       512
+      ],
+      "new_bytes": 32188,
+      "new_size": [
+       512,
+       512
+      ],
+      "data": false,
+      "alpha": false
+     },
+     {
+      "i": 75,
+      "name": "omspace_landscape_1",
+      "mime": "image/jpeg",
+      "bytes": 6194,
+      "action": "webp",
+      "size": [
+       384,
+       480
+      ],
+      "new_bytes": 1718,
+      "new_size": [
+       384,
+       480
+      ],
+      "data": false,
+      "alpha": false
+     },
+     {
+      "i": 76,
+      "name": "omspace_landscape_2",
+      "mime": "image/jpeg",
+      "bytes": 6380,
+      "action": "webp",
+      "size": [
+       384,
+       480
+      ],
+      "new_bytes": 1708,
+      "new_size": [
+       384,
+       480
+      ],
+      "data": false,
+      "alpha": false
+     },
+     {
+      "i": 77,
+      "name": "lib_desk-office-140_TBL0003_Desk",
+      "mime": "image/jpeg",
+      "bytes": 17563,
+      "action": "webp",
+      "size": [
+       256,
+       256
+      ],
+      "new_bytes": 11006,
+      "new_size": [
+       256,
+       256
+      ],
+      "data": false,
+      "alpha": false
+     },
+     {
+      "i": 78,
+      "name": "lib_chair-office-modern_OfficeChair_Modern",
+      "mime": "image/jpeg",
+      "bytes": 8853,
+      "action": "webp",
+      "size": [
+       256,
+       256
+      ],
+      "new_bytes": 3324,
+      "new_size": [
+       256,
+       256
+      ],
+      "data": false,
+      "alpha": false
+     },
+     {
+      "i": 79,
+      "name": "lib_nightstand_Drawer",
+      "mime": "image/jpeg",
+      "bytes": 12355,
+      "action": "webp",
+      "size": [
+       256,
+       256
+      ],
+      "new_bytes": 6554,
+      "new_size": [
+       256,
+       256
+      ],
+      "data": false,
+      "alpha": false
+     },
+     {
+      "i": 80,
+      "name": "omspace_bath_mandala_panel",
+      "mime": "image/jpeg",
+      "bytes": 70063,
+      "action": "kept (hero texture)",
+      "size": [
+       500,
+       700
+      ]
+     },
+     {
+      "i": 81,
+      "name": "omspace_bed_mandala_burnished",
+      "mime": "image/jpeg",
+      "bytes": 142629,
+      "action": "kept (hero texture)",
+      "size": [
+       1000,
+       830
+      ]
+     }
+    ]
+   }
+  },
+  "oms-envlib": {
+   "file": "env.lite.bin",
+   "bytes": 3723012,
+   "sha256": "c725bd0cc77c5debed365ce17e5b6ddf7ceab152a61147de33b111569bcac3ae",
+   "hq_embedded_bytes": 6180652,
+   "hq_glb_bytes": 6618800,
+   "hq_glb_sha256": "73b75925fa7d78e4dcc1a554d26712003fa908b1d731b9298017e30dcf671347",
+   "lite_glb_bytes": 6618856,
+   "lite_glb_sha256": "c579e0f550e4f8a8cb81a0df4d9b650aceda47dbefb96d7c2273dfb17860fcac",
+   "geometry_equal_to_hq": true,
+   "dropped_copy_of_surroundings": null,
+   "filter_bytes": {
+    "raw": 1833392,
+    "delta_planes": 2654696,
+    "planes": 82295
+   },
+   "textures": {
+    "count": 25,
+    "webp": 12,
+    "before": 2018760,
+    "after": 1733471,
+    "rows": [
+     {
+      "i": 0,
+      "name": "env_spruce_M_Bark.001.jpg",
+      "mime": "image/jpeg",
+      "bytes": 26972,
+      "action": "kept (WebP saves < 15 %)",
+      "size": [
+       128,
+       512
+      ]
+     },
+     {
+      "i": 1,
+      "name": "env_spruce_M_Branch.001.png",
+      "mime": "image/png",
+      "bytes": 173835,
+      "action": "kept (WebP saves < 15 %)",
+      "size": [
+       1024,
+       1024
+      ]
+     },
+     {
+      "i": 2,
+      "name": "env_birch_bark11_0Mat.jpg",
+      "mime": "image/jpeg",
+      "bytes": 65612,
+      "action": "kept (WebP saves < 15 %)",
+      "size": [
+       512,
+       512
+      ]
+     },
+     {
+      "i": 3,
+      "name": "env_birch_birch_leaf_1Mat.png",
+      "mime": "image/png",
+      "bytes": 76459,
+      "action": "webp",
+      "size": [
+       1024,
+       1024
+      ],
+      "new_bytes": 64252,
+      "new_size": [
+       1024,
+       1024
+      ],
+      "data": false,
+      "alpha": true
+     },
+     {
+      "i": 4,
+      "name": "env_pine_Leaf.png",
+      "mime": "image/png",
+      "bytes": 158050,
+      "action": "kept (WebP saves < 15 %)",
+      "size": [
+       1024,
+       512
+      ]
+     },
+     {
+      "i": 5,
+      "name": "env_pine_Tree_Bark.jpg",
+      "mime": "image/jpeg",
+      "bytes": 23511,
+      "action": "webp",
+      "size": [
+       256,
+       512
+      ],
+      "new_bytes": 19432,
+      "new_size": [
+       256,
+       512
+      ],
+      "data": false,
+      "alpha": false
+     },
+     {
+      "i": 6,
+      "name": "env_cypress_Cypress_2_sided.png",
+      "mime": "image/png",
+      "bytes": 256746,
+      "action": "kept (WebP saves < 15 %)",
+      "size": [
+       1024,
+       1024
+      ]
+     },
+     {
+      "i": 7,
+      "name": "env_cypress_Cypress_bark.jpg",
+      "mime": "image/jpeg",
+      "bytes": 43731,
+      "action": "webp",
+      "size": [
+       512,
+       512
+      ],
+      "new_bytes": 36690,
+      "new_size": [
+       512,
+       512
+      ],
+      "data": false,
+      "alpha": false
+     },
+     {
+      "i": 8,
+      "name": "env_olive_OliveBark.jpg",
+      "mime": "image/jpeg",
+      "bytes": 28509,
+      "action": "kept (WebP saves < 15 %)",
+      "size": [
+       128,
+       512
+      ]
+     },
+     {
+      "i": 9,
+      "name": "env_olive_OliveSingleLeaf.png",
+      "mime": "image/png",
+      "bytes": 19484,
+      "action": "webp",
+      "size": [
+       256,
+       512
+      ],
+      "new_bytes": 10954,
+      "new_size": [
+       256,
+       512
+      ],
+      "data": false,
+      "alpha": true
+     },
+     {
+      "i": 10,
+      "name": "env_bush_Bark_Mat.jpg",
+      "mime": "image/jpeg",
+      "bytes": 18676,
+      "action": "kept (WebP saves < 15 %)",
+      "size": [
+       256,
+       256
+      ]
+     },
+     {
+      "i": 11,
+      "name": "env_bush_Leaf_Mat.png",
+      "mime": "image/png",
+      "bytes": 12695,
+      "action": "webp",
+      "size": [
+       256,
+       256
+      ],
+      "new_bytes": 7078,
+      "new_size": [
+       256,
+       256
+      ],
+      "data": false,
+      "alpha": true
+     },
+     {
+      "i": 12,
+      "name": "env_bush_Leaf_v2_Mat.png",
+      "mime": "image/png",
+      "bytes": 9618,
+      "action": "webp",
+      "size": [
+       256,
+       256
+      ],
+      "new_bytes": 4662,
+      "new_size": [
+       256,
+       256
+      ],
+      "data": false,
+      "alpha": true
+     },
+     {
+      "i": 13,
+      "name": "env_bush_Leaf_v3_Mat.png",
+      "mime": "image/png",
+      "bytes": 6789,
+      "action": "webp",
+      "size": [
+       256,
+       256
+      ],
+      "new_bytes": 2370,
+      "new_size": [
+       256,
+       256
+      ],
+      "data": false,
+      "alpha": true
+     },
+     {
+      "i": 14,
+      "name": "env_fern_Polypodium_01b.png",
+      "mime": "image/png",
+      "bytes": 45144,
+      "action": "kept (WebP saves < 15 %)",
+      "size": [
+       512,
+       512
+      ]
+     },
+     {
+      "i": 15,
+      "name": "env_grass_Material.png",
+      "mime": "image/png",
+      "bytes": 12176,
+      "action": "kept (WebP saves < 15 %)",
+      "size": [
+       256,
+       1024
+      ]
+     },
+     {
+      "i": 16,
+      "name": "env_daisy_Tree_0Mat.png",
+      "mime": "image/png",
+      "bytes": 29542,
+      "action": "webp",
+      "size": [
+       512,
+       512
+      ],
+      "new_bytes": 22378,
+      "new_size": [
+       512,
+       512
+      ],
+      "data": false,
+      "alpha": true
+     },
+     {
+      "i": 17,
+      "name": "env_daisy_Tree_1Mat.png",
+      "mime": "image/png",
+      "bytes": 22552,
+      "action": "kept (WebP saves < 15 %)",
+      "size": [
+       512,
+       512
+      ]
+     },
+     {
+      "i": 18,
+      "name": "env_daisy_Tree_2Mat.jpg",
+      "mime": "image/jpeg",
+      "bytes": 8283,
+      "action": "webp",
+      "size": [
+       512,
+       512
+      ],
+      "new_bytes": 3398,
+      "new_size": [
+       512,
+       512
+      ],
+      "data": false,
+      "alpha": false
+     },
+     {
+      "i": 19,
+      "name": "env_rock_sutr_tmave_sedy.jpg",
+      "mime": "image/jpeg",
+      "bytes": 57566,
+      "action": "kept (WebP saves < 15 %)",
+      "size": [
+       512,
+       512
+      ]
+     },
+     {
+      "i": 20,
+      "name": "env_rock_sutr_tmave_sedy_n.jpg",
+      "mime": "image/jpeg",
+      "bytes": 79127,
+      "action": "kept (WebP saves < 15 %)",
+      "size": [
+       512,
+       512
+      ]
+     },
+     {
+      "i": 21,
+      "name": "env_mount1.jpg",
+      "mime": "image/jpeg",
+      "bytes": 172795,
+      "action": "webp",
+      "size": [
+       1024,
+       1024
+      ],
+      "new_bytes": 110376,
+      "new_size": [
+       1024,
+       1024
+      ],
+      "data": false,
+      "alpha": false
+     },
+     {
+      "i": 22,
+      "name": "env_mount2.jpg",
+      "mime": "image/jpeg",
+      "bytes": 375220,
+      "action": "kept (WebP saves < 15 %)",
+      "size": [
+       1024,
+       1024
+      ]
+     },
+     {
+      "i": 23,
+      "name": "env_path.jpg",
+      "mime": "image/jpeg",
+      "bytes": 211101,
+      "action": "webp",
+      "size": [
+       384,
+       1280
+      ],
+      "new_bytes": 116454,
+      "new_size": [
+       307,
+       1024
+      ],
+      "data": false,
+      "alpha": false
+     },
+     {
+      "i": 24,
+      "name": "env_sky_photo.jpg",
+      "mime": "image/jpeg",
+      "bytes": 84567,
+      "action": "webp",
+      "size": [
+       2048,
+       512
+      ],
+      "new_bytes": 15242,
+      "new_size": [
+       1024,
+       256
+      ],
+      "data": false,
+      "alpha": false
+     }
+    ]
+   }
+  }
+ },
+ "hq_ar_paths_moved_up": 2,
+ "lite_total_bytes": 21295710,
+ "lite_transfer_estimate": 20311469,
+ "lite_only": true,
+ "hq_transfer_estimate": 0
+}
