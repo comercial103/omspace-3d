@@ -59,7 +59,7 @@ var TX = {
     houses: function (n) { var a = n % 10, b = n % 100; return n + ' ' + (a === 1 && b !== 11 ? 'дом' : a >= 2 && a <= 4 && (b < 12 || b > 14) ? 'дома' : 'домов'); },
     glass: ['Прозрачное', 'Сверхпрозрачное', 'Зеркальное', 'Евро-бронза', 'Золотая бронза', 'Евро-серое', 'Тёмно-серое', 'Чёрное', 'Сине-серое', 'Голубое', 'Тёмно-синее', 'Тёмно-зелёное', 'Светло-зелёное'],
     montOpt: [['Бригада OMSPACE', 'сборка купола под ключ', 'сборка дома под ключ'], ['Шеф-монтаж удалённо', 'ваша команда, мы ведём по видео'], ['Собираю сам', 'по видеоинструкции']],
-    places: ['Лес', 'Берег моря', 'Горы', 'Озёра', 'Пустыня']
+    places: ['Лес', 'Берег моря', 'Горы', 'Озёра', 'Пустыня', 'Зима', 'Оливковая роща']
   },
   pl: {
     wheelsT: "Wersja mobilna", wheels: "Na kołach lub na platformie", wheelsSub: "dom przyjeżdża już zmontowany", wheelsNote: "Wersję ARC 9 na kołach lub na platformie z dostawą w stanie zmontowanym wyceniamy indywidualnie — skontaktuj się z nami bezpośrednio.", wheelsL: "Na kołach/platformie, dostawa w całości", wheelsCta: "Skontaktuj się z nami", wheelsMsg: "Dzień dobry! Interesuje mnie ARC 9 na kołach / na platformie z dostawą w stanie zmontowanym.",
@@ -86,7 +86,7 @@ var TX = {
     houses: function (n) { var a = n % 10, b = n % 100; return n + ' ' + (n === 1 ? 'dom' : a >= 2 && a <= 4 && (b < 12 || b > 14) ? 'domy' : 'domów'); },
     glass: ['Przezroczyste', 'Ultra przezroczyste', 'Lustrzane', 'Euro brąz', 'Złoty brąz', 'Euro szare', 'Ciemnoszare', 'Czarne', 'Niebieskoszare', 'Błękitne', 'Ciemnoniebieskie', 'Ciemnozielone', 'Jasnozielone'],
     montOpt: [['Ekipa OMSPACE', 'montaż kopuły pod klucz', 'montaż domu pod klucz'], ['Zdalny nadzór montażu', 'Twoja ekipa, prowadzimy przez wideo'], ['Montuję sam', 'według instrukcji wideo']],
-    places: ['Las', 'Wybrzeże', 'Góry', 'Jeziora', 'Pustynia']
+    places: ['Las', 'Wybrzeże', 'Góry', 'Jeziora', 'Pustynia', 'Zima', 'Gaj oliwny']
   },
   en: {
     wheelsT: "Mobile version", wheels: "On wheels or on a platform", wheelsSub: "the house arrives fully assembled", wheelsNote: "For an ARC 9 on wheels or on a platform delivered fully assembled, please contact us directly — we price it individually.", wheelsL: "On wheels/platform, delivered assembled", wheelsCta: "Contact us", wheelsMsg: "Hello! I'm interested in an ARC 9 on wheels / on a platform, delivered fully assembled.",
@@ -113,7 +113,7 @@ var TX = {
     houses: function (n) { return n + ' ' + (n === 1 ? 'house' : 'houses'); },
     glass: ['Clear', 'Ultra clear', 'Mirror', 'Euro bronze', 'Golden bronze', 'Euro grey', 'Dark grey', 'Black', 'Blue grey', 'Light blue', 'Dark blue', 'Dark green', 'Light green'],
     montOpt: [['OMSPACE crew', 'turnkey dome assembly', 'turnkey house assembly'], ['Remote supervision', 'your team, we guide by video'], ['I build it myself', 'with the video instructions']],
-    places: ['Forest', 'Seaside', 'Mountains', 'Lakes', 'Desert']
+    places: ['Forest', 'Seaside', 'Mountains', 'Lakes', 'Desert', 'Winter', 'Olive grove']
   },
   es: {
     wheelsT: "Versión móvil", wheels: "Sobre ruedas o sobre plataforma", wheelsSub: "la casa llega ya montada", wheelsNote: "Para el ARC 9 sobre ruedas o sobre plataforma entregado ya montado, contáctanos directamente: lo calculamos de forma individual.", wheelsL: "Sobre ruedas/plataforma, entrega montada", wheelsCta: "Contáctanos", wheelsMsg: "¡Hola! Me interesa el ARC 9 sobre ruedas / sobre plataforma, entregado ya montado.",
@@ -140,7 +140,7 @@ var TX = {
     houses: function (n) { return n + ' ' + (n === 1 ? 'casa' : 'casas'); },
     glass: ['Transparente', 'Ultra transparente', 'Espejo', 'Bronce euro', 'Bronce dorado', 'Gris euro', 'Gris oscuro', 'Negro', 'Gris azulado', 'Azul claro', 'Azul oscuro', 'Verde oscuro', 'Verde claro'],
     montOpt: [['Equipo OMSPACE', 'montaje de la cúpula llave en mano', 'montaje de la casa llave en mano'], ['Supervisión remota', 'tu equipo, te guiamos por vídeo'], ['Lo monto yo', 'con las instrucciones en vídeo']],
-    places: ['Bosque', 'Costa', 'Montaña', 'Lagos', 'Desierto']
+    places: ['Bosque', 'Costa', 'Montaña', 'Lagos', 'Desierto', 'Invierno', 'Olivar']
   }
 };
 if (!TX[LANG]) LANG = 'en';
@@ -174,7 +174,9 @@ var PLACES = [
   { id: 'sea', name: T.places[1], on: true },
   { id: 'mount', name: T.places[2], on: true },
   { id: 'lakes', name: T.places[3], on: true },
-  { id: 'desert', name: T.places[4], on: true }
+  { id: 'desert', name: T.places[4], on: true },
+  { id: 'winter', name: T.places[5], on: true },
+  { id: 'olive', name: T.places[6], on: true }
 ];
 
 // state: kept in the URL hash so switching models keeps the choice
@@ -380,6 +382,18 @@ function placeInit() {
     };
     m.customProgramCacheKey = function () { return 'cfg-ground-' + o.name; }; m.needsUpdate = true;
   });
+  var grove = [], byKey = {}, rnd = (function (a) { return function () { a = (a * 16807) % 2147483647; return (a - 1) / 2147483646; }; })(9137);
+  three.scene.traverse(function (o) { if (o.isInstancedMesh && /env_(olive|cypress)/.test(o.name)) grove.push(o); });
+  grove.forEach(function (o) {
+    var olive = /olive/.test(o.name), n = olive ? 90 : 26, src = [], m4 = new Tt.Matrix4(), pp = new Tt.Vector3(), qq = new Tt.Quaternion(), ss = new Tt.Vector3();
+    for (var i = 0; i < o.count; i++) { o.getMatrixAt(i, m4); m4.decompose(pp, qq, ss); if (ss.x > 0.01) src.push({ q: qq.clone(), s: ss.clone(), y: pp.y }); }
+    if (!src.length) return;
+    var key = o.name + ':' + o.count, pos = byKey[key];
+    if (!pos) { pos = byKey[key] = []; for (var k = 0; k < n; k++) { var a = rnd() * Math.PI * 2, r = (olive ? 22 : 30) + Math.pow(rnd(), 0.8) * (olive ? 130 : 110); pos.push([Math.cos(a) * r, Math.sin(a) * r, rnd() * Math.PI * 2, 0.8 + rnd() * 0.5, Math.floor(rnd() * 1000)]); } }
+    var im = new Tt.InstancedMesh(o.geometry, o.material, pos.length); im.name = 'cfg grove'; im.castShadow = o.castShadow; im.receiveShadow = o.receiveShadow; im.visible = false;
+    pos.forEach(function (t, k) { var b = src[t[4] % src.length]; im.setMatrixAt(k, m4.compose(new Tt.Vector3(t[0], b.y, t[1]), b.q.clone().multiply(new Tt.Quaternion().setFromAxisAngle(new Tt.Vector3(0, 1, 0), t[2])), b.s.clone().multiplyScalar(t[3]))); });
+    im.instanceMatrix.needsUpdate = true; im.frustumCulled = false; o.parent.add(im); PL.grove = (PL.grove || []).concat(im);
+  });
   PL.sea = mk(3000, 1400, 34, 0x1f6d8f, 0.35, 0.3, 0.35, 'cfg water');
   PL.sand = mk(3000, 12, 24, 0xd8c39a, 0.2, 1, 0.2, 'cfg sand');
   PL.lake = mk(240, 55, 26, 0x2f5f6e, 0.35, 0.25, 0.35, 'cfg water');
@@ -392,12 +406,18 @@ var PLACE_SET = {
   lakes: { hide: /env_(olive|cypress|mount1|mount2)/, sy: { 'far range': 0.3 }, water: 'lake' },
   desert: { hide: /env_(olive|cypress|spruce|pine|birch|far_spruce|far_pine|far_birch|tree_shadows|fern|grass|daisy|bush)/, sy: { 'env_mount1': 0.8, 'env_mount2': 0.7, 'far range': 0.6 },
     hide2: /far range/, tint: { 'env_rock': 0xe9c08f }, plain: { 'ground near': 0x9c7546, 'env_mount1': 0x8a5a35, 'env_mount2': 0x7d5230 },
-    gfar: [[.34, .24, .13], [.62, .54, .42], [.78, .68, .52]] }
+    gfar: [[.34, .24, .13], [.62, .54, .42], [.78, .68, .52]] },
+  winter: { hide: /env_(olive|cypress|grass|daisy|fern|bush)/, sy: { 'env_mount1': 1.6, 'env_mount2': 1.5, 'far range': 1.2 },
+    plain: { 'ground near': 0xb9c2cb, 'env_mount1': 0xc9d1d8, 'env_mount2': 0xbcc5cd, 'env_rock': 0x9aa3ab }, tint: { 'far range': 0xdfe8f0 },
+    gfar: [[.74, .78, .83], [.92, .95, .99], [1.02, 1.05, 1.08]] },
+  olive: { hide: /env_(spruce|pine|birch|far_spruce|far_pine|far_birch|tree_shadows|fern|daisy)/, grove: true, sy: { 'far range': 0.8 },
+    tint: { 'env_grass': 0xd6c48a, 'env_bush': 0xcfc79a, 'env_mount': 0xd8c497, 'far range': 0xeadbb6 }, gfar: [[.30, .26, .14], [.70, .66, .46], [.92, .86, .62]] }
 };
 function applyPlace() {
   if (!three) return; var P = placeInit(), cfg = PLACE_SET[S.place] || {}, Tt = three.THREE;
   var w = cfg.water ? P[cfg.water] : null, m4 = new Tt.Matrix4(), p = new Tt.Vector3(), zero = new Tt.Matrix4().makeScale(0, 0, 0);
   P.sea.visible = P.sand.visible = w === P.sea; P.lake.visible = w === P.lake;
+  (P.grove || []).forEach(function (g) { g.visible = !!cfg.grove; });
   if (P.gu) { var g3 = cfg.gfar || [[.10, .15, .044], [.52, .83, .42], [.92, 1.19, .83]]; ['uGF', 'uGA', 'uGB'].forEach(function (k, i) { P.gu[k].value.set(g3[i][0], g3[i][1], g3[i][2]); }); }
   P.items.forEach(function (it) {
     var o = it.o, nm = it.key;
