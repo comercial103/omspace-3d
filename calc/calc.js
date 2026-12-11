@@ -27,7 +27,7 @@ var MODELS = {
           std: ['wall_glass_front', 'wall_side_R'], ext: ['wall_side_L', 'wall_glass_back'] },
   d10:  { label: 'D10',  area: 110, kit: 91700, wall: 7630, mont: 13500, base: 328.4, extra: 25.0,
           std: ['wall_glass_front', 'wall_glass_left'], ext: ['wall_glass_back', 'wall_glass_right'] },
-  arc9: { label: 'ARC 9', area: null, kit: 65000, wall: null, mont: 7000, base: 80.4, extra: 0, arc: true }
+  arc9: { label: 'ARC 9', area: 27, kit: 65000, wall: null, mont: 7000, base: 80.4, extra: 0, arc: true }
 };
 var MD = MODELS[M_ID] || MODELS.d6;
 var WA = '48511644964';
