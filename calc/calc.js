@@ -35,6 +35,7 @@ var WA = '48511644964';
 // ---------------------------------------------------------------- texts (ru, pl, en, es)
 var TX = {
   ru: {
+    wheelsT: "Мобильная версия", wheels: "На колёсах или на платформе", wheelsSub: "дом приезжает уже собранным", wheelsNote: "Для версии ARC 9 на колёсах или на платформе с доставкой в собранном виде свяжитесь с нами лично — рассчитаем индивидуально.", wheelsL: "На колёсах/платформе, доставка в сборе", wheelsCta: "Связаться с нами", wheelsMsg: "Здравствуйте! Интересует ARC 9 на колёсах / на платформе с доставкой в собранном виде.",
     title: 'Соберите свой дом', titleArc: 'Соберите свой ARC 9', collapse: 'Свернуть', expand: 'Настроить', arch: 'арка',
     model: 'Модель', kitNote: 'Домокомплект: каркас, остекление, стены, пол, дверь, винтовые сваи.',
     qty: 'Количество домов', qtyEm: 'скидка за объём', qtyFrom: 'от 2 домов — скидка', qtyAt: function (p, n) { return '−' + p + '% при ' + houses(n); },
@@ -54,13 +55,14 @@ var TX = {
     waOne: 'Отправить расчёт в WhatsApp', waOrder: 'Отправить заказ в WhatsApp', note: 'Предварительный расчёт. Точная цена, доставка и сроки — в коммерческом предложении.',
     optWalls: function (n) { return n + ' стекл. стены из 4'; }, optPlan: 'проект планировки', optGlass: 'стекло', optTriple: 'тройной пакет',
     optMont: { crew: 'монтаж OMSPACE', chef: 'шеф-монтаж', self: 'своя сборка' },
-    msgHi: 'Здравствуйте! Заказ с сайта OMSPACE:', msgAll: 'Всего', msgDel: 'Доставка от', msgDel2: '(уточняется)', msgTot: 'Итого ориентировочно', msgPlace: 'Местность', msgAskGlass: 'цветное стекло по запросу',
+    msgHi: 'Здравствуйте! Заказ с сайта OMSPACE:', msgAll: 'Всего', msgDel: 'Доставка от', msgDel2: '(уточняется)', msgTot: 'Итого ориентировочно', msgPlace: 'Местность', msgAskGlass: 'часть опций по запросу',
     houses: function (n) { var a = n % 10, b = n % 100; return n + ' ' + (a === 1 && b !== 11 ? 'дом' : a >= 2 && a <= 4 && (b < 12 || b > 14) ? 'дома' : 'домов'); },
     glass: ['Прозрачное', 'Сверхпрозрачное', 'Зеркальное', 'Евро-бронза', 'Золотая бронза', 'Евро-серое', 'Тёмно-серое', 'Чёрное', 'Сине-серое', 'Голубое', 'Тёмно-синее', 'Тёмно-зелёное', 'Светло-зелёное'],
     montOpt: [['Бригада OMSPACE', 'сборка купола под ключ', 'сборка дома под ключ'], ['Шеф-монтаж удалённо', 'ваша команда, мы ведём по видео'], ['Собираю сам', 'по видеоинструкции']],
     places: ['Лес', 'Берег моря', 'Горы', 'Озёра, Мазуры']
   },
   pl: {
+    wheelsT: "Wersja mobilna", wheels: "Na kołach lub na platformie", wheelsSub: "dom przyjeżdża już zmontowany", wheelsNote: "Wersję ARC 9 na kołach lub na platformie z dostawą w stanie zmontowanym wyceniamy indywidualnie — skontaktuj się z nami bezpośrednio.", wheelsL: "Na kołach/platformie, dostawa w całości", wheelsCta: "Skontaktuj się z nami", wheelsMsg: "Dzień dobry! Interesuje mnie ARC 9 na kołach / na platformie z dostawą w stanie zmontowanym.",
     title: 'Skonfiguruj swój dom', titleArc: 'Skonfiguruj swój ARC 9', collapse: 'Zwiń', expand: 'Konfiguruj', arch: 'łuk',
     model: 'Model', kitNote: 'Zestaw domu: konstrukcja, przeszklenia, ściany, podłoga, drzwi, pale śrubowe.',
     qty: 'Liczba domów', qtyEm: 'rabat za ilość', qtyFrom: 'od 2 domów — rabat', qtyAt: function (p, n) { return '−' + p + '% przy ' + houses(n); },
@@ -80,13 +82,14 @@ var TX = {
     waOne: 'Wyślij wycenę przez WhatsApp', waOrder: 'Wyślij zamówienie przez WhatsApp', note: 'Wycena wstępna. Dokładna cena, dostawa i terminy — w ofercie handlowej.',
     optWalls: function (n) { return n + ' ściany szklane z 4'; }, optPlan: 'projekt układu', optGlass: 'szkło', optTriple: 'pakiet trzyszybowy',
     optMont: { crew: 'montaż OMSPACE', chef: 'nadzór zdalny', self: 'montaż samodzielny' },
-    msgHi: 'Dzień dobry! Zamówienie ze strony OMSPACE:', msgAll: 'Razem', msgDel: 'Dostawa od', msgDel2: '(do potwierdzenia)', msgTot: 'Razem orientacyjnie', msgPlace: 'Miejsce', msgAskGlass: 'szkło kolorowe na zapytanie',
+    msgHi: 'Dzień dobry! Zamówienie ze strony OMSPACE:', msgAll: 'Razem', msgDel: 'Dostawa od', msgDel2: '(do potwierdzenia)', msgTot: 'Razem orientacyjnie', msgPlace: 'Miejsce', msgAskGlass: 'część opcji na zapytanie',
     houses: function (n) { var a = n % 10, b = n % 100; return n + ' ' + (n === 1 ? 'dom' : a >= 2 && a <= 4 && (b < 12 || b > 14) ? 'domy' : 'domów'); },
     glass: ['Przezroczyste', 'Ultra przezroczyste', 'Lustrzane', 'Euro brąz', 'Złoty brąz', 'Euro szare', 'Ciemnoszare', 'Czarne', 'Niebieskoszare', 'Błękitne', 'Ciemnoniebieskie', 'Ciemnozielone', 'Jasnozielone'],
     montOpt: [['Ekipa OMSPACE', 'montaż kopuły pod klucz', 'montaż domu pod klucz'], ['Zdalny nadzór montażu', 'Twoja ekipa, prowadzimy przez wideo'], ['Montuję sam', 'według instrukcji wideo']],
     places: ['Las', 'Wybrzeże', 'Góry', 'Jeziora, Mazury']
   },
   en: {
+    wheelsT: "Mobile version", wheels: "On wheels or on a platform", wheelsSub: "the house arrives fully assembled", wheelsNote: "For an ARC 9 on wheels or on a platform delivered fully assembled, please contact us directly — we price it individually.", wheelsL: "On wheels/platform, delivered assembled", wheelsCta: "Contact us", wheelsMsg: "Hello! I'm interested in an ARC 9 on wheels / on a platform, delivered fully assembled.",
     title: 'Configure your house', titleArc: 'Configure your ARC 9', collapse: 'Collapse', expand: 'Configure', arch: 'arch',
     model: 'Model', kitNote: 'House kit: frame, glazing, walls, floor, door, screw piles.',
     qty: 'Number of houses', qtyEm: 'volume discount', qtyFrom: 'discount from 2 houses', qtyAt: function (p, n) { return '−' + p + '% for ' + houses(n); },
@@ -106,13 +109,14 @@ var TX = {
     waOne: 'Send the quote via WhatsApp', waOrder: 'Send the order via WhatsApp', note: 'Preliminary estimate. The exact price, delivery and timing come in the commercial offer.',
     optWalls: function (n) { return n + ' of 4 walls glazed'; }, optPlan: 'layout project', optGlass: 'glass', optTriple: 'triple glazing',
     optMont: { crew: 'OMSPACE assembly', chef: 'remote supervision', self: 'self-assembly' },
-    msgHi: 'Hello! Order from the OMSPACE website:', msgAll: 'Total', msgDel: 'Delivery from', msgDel2: '(to be confirmed)', msgTot: 'Estimated total', msgPlace: 'Location', msgAskGlass: 'coloured glass on request',
+    msgHi: 'Hello! Order from the OMSPACE website:', msgAll: 'Total', msgDel: 'Delivery from', msgDel2: '(to be confirmed)', msgTot: 'Estimated total', msgPlace: 'Location', msgAskGlass: 'some options on request',
     houses: function (n) { return n + ' ' + (n === 1 ? 'house' : 'houses'); },
     glass: ['Clear', 'Ultra clear', 'Mirror', 'Euro bronze', 'Golden bronze', 'Euro grey', 'Dark grey', 'Black', 'Blue grey', 'Light blue', 'Dark blue', 'Dark green', 'Light green'],
     montOpt: [['OMSPACE crew', 'turnkey dome assembly', 'turnkey house assembly'], ['Remote supervision', 'your team, we guide by video'], ['I build it myself', 'with the video instructions']],
     places: ['Forest', 'Seaside', 'Mountains', 'Lakes, Masuria']
   },
   es: {
+    wheelsT: "Versión móvil", wheels: "Sobre ruedas o sobre plataforma", wheelsSub: "la casa llega ya montada", wheelsNote: "Para el ARC 9 sobre ruedas o sobre plataforma entregado ya montado, contáctanos directamente: lo calculamos de forma individual.", wheelsL: "Sobre ruedas/plataforma, entrega montada", wheelsCta: "Contáctanos", wheelsMsg: "¡Hola! Me interesa el ARC 9 sobre ruedas / sobre plataforma, entregado ya montado.",
     title: 'Configura tu casa', titleArc: 'Configura tu ARC 9', collapse: 'Ocultar', expand: 'Configurar', arch: 'arco',
     model: 'Modelo', kitNote: 'Kit de casa: estructura, acristalamiento, paredes, suelo, puerta, pilotes de tornillo.',
     qty: 'Número de casas', qtyEm: 'descuento por volumen', qtyFrom: 'descuento desde 2 casas', qtyAt: function (p, n) { return '−' + p + '% con ' + houses(n); },
@@ -132,7 +136,7 @@ var TX = {
     waOne: 'Enviar el cálculo por WhatsApp', waOrder: 'Enviar el pedido por WhatsApp', note: 'Cálculo preliminar. El precio exacto, la entrega y los plazos, en la oferta comercial.',
     optWalls: function (n) { return n + ' de 4 paredes de vidrio'; }, optPlan: 'proyecto de distribución', optGlass: 'vidrio', optTriple: 'triple acristalamiento',
     optMont: { crew: 'montaje OMSPACE', chef: 'supervisión remota', self: 'montaje propio' },
-    msgHi: '¡Hola! Pedido desde la web de OMSPACE:', msgAll: 'Total', msgDel: 'Entrega desde', msgDel2: '(a confirmar)', msgTot: 'Total estimado', msgPlace: 'Ubicación', msgAskGlass: 'vidrio de color bajo consulta',
+    msgHi: '¡Hola! Pedido desde la web de OMSPACE:', msgAll: 'Total', msgDel: 'Entrega desde', msgDel2: '(a confirmar)', msgTot: 'Total estimado', msgPlace: 'Ubicación', msgAskGlass: 'algunas opciones bajo consulta',
     houses: function (n) { return n + ' ' + (n === 1 ? 'casa' : 'casas'); },
     glass: ['Transparente', 'Ultra transparente', 'Espejo', 'Bronce euro', 'Bronce dorado', 'Gris euro', 'Gris oscuro', 'Negro', 'Gris azulado', 'Azul claro', 'Azul oscuro', 'Verde oscuro', 'Verde claro'],
     montOpt: [['Equipo OMSPACE', 'montaje de la cúpula llave en mano', 'montaje de la casa llave en mano'], ['Supervisión remota', 'tu equipo, te guiamos por vídeo'], ['Lo monto yo', 'con las instrucciones en vídeo']],
@@ -173,14 +177,14 @@ var PLACES = [
 ];
 
 // state: kept in the URL hash so switching models keeps the choice
-var S = { walls: 2, module: false, glass: 'Clear', triple: false, mont: 'crew', place: 'forest', qty: 1 };
+var S = { walls: 2, module: false, glass: 'Clear', triple: false, mont: 'crew', place: 'forest', qty: 1, wheels: false };
 (location.hash.slice(1).split('&')).forEach(function (kv) {
   var p = kv.split('='), k = p[0], v = decodeURIComponent(p[1] || ''); if (!(k in S)) return;
-  S[k] = (k === 'walls') ? Math.max(2, Math.min(4, +v || 2)) : (k === 'qty') ? Math.max(1, Math.min(99, +v || 1)) : (k === 'module' || k === 'triple') ? v === '1' : v;
+  S[k] = (k === 'walls') ? Math.max(2, Math.min(4, +v || 2)) : (k === 'qty') ? Math.max(1, Math.min(99, +v || 1)) : (k === 'module' || k === 'triple' || k === 'wheels') ? v === '1' : v;
 });
 if (!GLASS.some(function (g) { return g.id === S.glass; })) S.glass = 'Clear';
-if (MD.arc) S.walls = 2;
-function hashOf() { return '#walls=' + S.walls + '&module=' + (S.module ? 1 : 0) + '&glass=' + encodeURIComponent(S.glass) + '&triple=' + (S.triple ? 1 : 0) + '&mont=' + S.mont + '&place=' + S.place + '&qty=' + S.qty; }
+if (MD.arc) S.walls = 2; else S.wheels = false;
+function hashOf() { return '#walls=' + S.walls + '&module=' + (S.module ? 1 : 0) + '&glass=' + encodeURIComponent(S.glass) + '&triple=' + (S.triple ? 1 : 0) + '&mont=' + S.mont + '&place=' + S.place + '&qty=' + S.qty + (S.wheels ? '&wheels=1' : ''); }
 function urlOf(m) { return HOME + '?m=' + m + '&lang=' + LANG + hashOf(); }
 
 // volume discount on houses + options of the whole order (assembly and delivery excluded): 2 houses -2 %, 3 houses -3 % ... 10 and more houses -10 % (max)
@@ -198,6 +202,7 @@ function lines() {
   if (S.module) L.push(MD.arc ? [T.planL, COMMON.arcPlan] : [MODNAME, COMMON.module]);
   var g = GLASS.filter(function (x) { return x.id === S.glass; })[0];
   if (!g.std) L.push([T.glassL + ': ' + g.name.toLowerCase(), null]);
+  if (MD.arc && S.wheels) L.push([T.wheelsL, null]);
   if (S.triple) L.push([T.tripleL, tripleCost()]);
   if (S.mont === 'crew') { L.push([MD.arc ? T.montHouse : T.montDome, MD.mont, 'mont']); if (S.module && !MD.arc) L.push([T.montModule, COMMON.moduleInstall, 'mont']); }
   if (S.mont === 'chef') L.push([T.chefL, COMMON.chef, 'mont']);
@@ -213,6 +218,7 @@ function currentItem() {
   if (S.module) opts.push(MD.arc ? T.optPlan : MODNAME.toLowerCase());
   opts.push(T.optGlass + ': ' + g.name.toLowerCase() + (S.triple ? ', ' + T.optTriple : ''));
   opts.push(T.optMont[S.mont]);
+  if (MD.arc && S.wheels) opts.push(T.wheelsL.toLowerCase());
   return { m: M_ID, label: MD.label, qty: S.qty, unit: L.reduce(function (a, l) { return a + (l[1] || 0); }, 0), base: L.reduce(function (a, l) { return a + (l[2] === 'mont' ? 0 : (l[1] || 0)); }, 0), ask: L.some(function (l) { return l[1] == null; }), opts: opts.join(' · '), hash: hashOf() };
 }
 function orderOf(items) {
@@ -383,7 +389,8 @@ function render() {
       '<div class="note">' + T.kitNote + '</div></div>' +
     '<div class="sec"><div class="st">' + T.qty + '<em>' + T.qtyEm + '</em></div><div class="qty"><button type="button" data-q="-1" aria-label="' + T.less + '">−</button><b>' + S.qty + '</b><button type="button" data-q="1" aria-label="' + T.more + '">+</button><span>' + (discPct(S.qty) ? T.qtyAt(discPct(S.qty), S.qty) : T.qtyFrom) + '</span></div>' +
       '<div class="note">' + T.qtyNote + '</div></div>' +
-    walls + inter +
+    walls + inter + (MD.arc ? '<div class="sec"><div class="st">' + T.wheelsT + '</div><div class="row' + (S.wheels ? ' on' : '') + '" data-t="wheels"><div><b>' + T.wheels + '</b><small>' + T.wheelsSub + ' · ' + T.ask + '</small></div><i class="tg"></i></div>' +
+      (S.wheels ? '<div class="note">' + T.wheelsNote + '</div><a class="wcta" target="_blank" rel="noopener" href="https://wa.me/' + WA + '?text=' + encodeURIComponent(T.wheelsMsg) + '">' + T.wheelsCta + ' →</a>' : '') + '</div>' : '') +
     '<div class="sec"><div class="st">' + T.glazing + '</div><div class="sw" data-k="glass">' +
       GLASS.map(function (x) { return '<button class="' + (S.glass === x.id ? 'on' : '') + '" data-v="' + x.id + '" title="' + x.name + '" aria-label="' + x.name + '"><i style="background:' + x.c + '"></i></button>'; }).join('') +
     '</div><div class="note">' + g.name + ' · ' + (g.std ? T.glassStd : T.glassOpt) + '</div>' +

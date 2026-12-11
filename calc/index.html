@@ -32,7 +32,7 @@ html,body{margin:0;height:100%;background:#0E1012;color:#F2EEE7;font:400 15px/1.
   document.documentElement.lang = lang; document.getElementById('ldt').textContent = LD[0];
   var SRC = /(^|\.)3d\.omspace\.es$/.test(location.hostname) ? location.origin + '/' : 'https://3d.omspace.es/';
   var ANCHOR = "const root = await buildGLB(await payload('glb')); root.name = 'model'; scene.add(root);";
-  var V = '20261211e';
+  var V = '20261211f';
   try {
     var r = await Promise.all([fetch(SRC + m + '/').then(function (x) { return x.text(); }),
       fetch(new URL('calc.css?v=' + V, HOME)).then(function (x) { return x.text(); }),
