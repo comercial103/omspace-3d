@@ -171,9 +171,9 @@ var MONT = [
 ];
 var PLACES = [
   { id: 'forest', name: T.places[0], on: true },
-  { id: 'sea', name: T.places[1] },
-  { id: 'mount', name: T.places[2] },
-  { id: 'lakes', name: T.places[3] }
+  { id: 'sea', name: T.places[1], on: true },
+  { id: 'mount', name: T.places[2], on: true },
+  { id: 'lakes', name: T.places[3], on: true }
 ];
 
 // state: kept in the URL hash so switching models keeps the choice
@@ -347,7 +347,58 @@ function clearTrees() {
     o.instanceMatrix.needsUpdate = true; if (o.computeBoundingSphere) o.computeBoundingSphere();
   });
 }
-function apply3D() { if (!three) return; applyWalls(); applyModule(); applyGlass(); redraw(); }
+// landscape: the same model in other surroundings, built from the scene's own landscape pieces plus a water plane
+var PL = null;
+function placeInit() {
+  if (PL) return PL;
+  var Tt = three.THREE, c = three.camera.position, d = new Tt.Vector2(-c.x, -c.z);
+  if (d.length() < 1e-3) d.set(0, -1); d.normalize();
+  PL = { d: d, items: [] };
+  three.scene.traverse(function (o) {
+    if (!o.isMesh || !/env_|far range|ground far/.test(o.name)) return;
+    PL.items.push({ o: o, vis: o.visible, sy: o.scale.y, col: o.material && o.material.color ? o.material.color.clone() : null,
+      m: o.isInstancedMesh ? o.instanceMatrix.array.slice() : null });
+  });
+  // water (and a sand strip) behind the house as seen from the start view; lifted above the lawn to avoid depth fighting
+  var mk = function (w, dep, near, col, y, rough, env, nm) {
+    var g = new Tt.PlaneGeometry(w, dep); g.rotateX(-Math.PI / 2);
+    var w3 = new Tt.Mesh(g, new Tt.MeshStandardMaterial({ color: col, roughness: rough, metalness: 0, envMapIntensity: env }));
+    w3.position.set(d.x * (near + dep / 2), y, d.y * (near + dep / 2)); w3.rotation.y = Math.atan2(d.x, d.y);
+    w3.name = nm; w3.visible = false; w3.userData = { w: w, near: near, far: near + dep }; three.scene.add(w3); return w3;
+  };
+  PL.sea = mk(3000, 1400, 34, 0x1f6d8f, 0.35, 0.3, 0.35, 'cfg water');
+  PL.sand = mk(3000, 12, 24, 0xd8c39a, 0.2, 1, 0.2, 'cfg sand');
+  PL.lake = mk(240, 55, 26, 0x2f5f6e, 0.35, 0.25, 0.35, 'cfg water');
+  return PL;
+}
+var PLACE_SET = {
+  forest: {},
+  sea: { hide: /env_(spruce|pine|birch|far_spruce|far_pine|far_birch|tree_shadows|fern|mount1|mount2)/, sy: { 'far range': 0.45 }, tint: { 'ground far': 0xe4cf9e }, water: 'sea' },
+  mount: { hide: /env_(olive|cypress|daisy)/, sy: { 'env_mount1': 2.6, 'env_mount2': 2.3, 'far range': 1.7 } },
+  lakes: { hide: /env_(olive|cypress|mount1|mount2)/, sy: { 'far range': 0.3 }, water: 'lake' }
+};
+function applyPlace() {
+  if (!three) return; var P = placeInit(), cfg = PLACE_SET[S.place] || {}, Tt = three.THREE;
+  var w = cfg.water ? P[cfg.water] : null, m4 = new Tt.Matrix4(), p = new Tt.Vector3(), zero = new Tt.Matrix4().makeScale(0, 0, 0);
+  P.sea.visible = P.sand.visible = w === P.sea; P.lake.visible = w === P.lake;
+  P.items.forEach(function (it) {
+    var o = it.o, nm = o.name;
+    o.visible = it.vis && !(cfg.hide && cfg.hide.test(nm));
+    var k = Object.keys(cfg.sy || {}).filter(function (x) { return nm.indexOf(x) >= 0; })[0];
+    o.scale.y = it.sy * (k ? cfg.sy[k] : 1);
+    if (it.col) { var t = Object.keys(cfg.tint || {}).filter(function (x) { return nm.indexOf(x) >= 0; })[0]; o.material.color.copy(it.col); if (t) o.material.color.multiply(new Tt.Color(cfg.tint[t])); }
+    if (it.m) {
+      o.instanceMatrix.array.set(it.m);
+      if (w) { o.updateMatrixWorld();
+        for (var i = 0; i < o.count; i++) { o.getMatrixAt(i, m4); p.setFromMatrixPosition(m4.clone().premultiply(o.matrixWorld));
+          var a = p.x * P.d.x + p.z * P.d.y, l = Math.abs(p.x * P.d.y - p.z * P.d.x);
+          if (a > w.userData.near - (w === P.sea ? 14 : 4) && a < w.userData.far + (w === P.sea ? 30 : 0) && l < w.userData.w / 2 + 6) o.setMatrixAt(i, zero); } }
+      o.instanceMatrix.needsUpdate = true; if (o.computeBoundingSphere) o.computeBoundingSphere();
+    }
+  });
+  three.dirty();
+}
+function apply3D() { if (!three) return; applyWalls(); applyModule(); applyGlass(); applyPlace(); redraw(); }
 
 // keep the house in the visible part of the screen (panel on the right / sheet at the bottom)
 function offset() {
@@ -435,7 +486,7 @@ function build() {
   document.body.appendChild(el); document.body.classList.add('cfg');
   el.addEventListener('click', function (e) {
     var mb = e.target.closest('button[data-m]');
-    if (mb) { if (mb.dataset.m !== M_ID) location.href = urlOf(mb.dataset.m); return; }
+    if (mb) { if (mb.dataset.m !== M_ID) location.href = HOME + '?m=' + mb.dataset.m + '&lang=' + LANG + '#place=' + S.place; return; }
     var q = e.target.closest('button[data-q]');
     if (q) { S.qty = Math.max(1, Math.min(99, S.qty + (+q.dataset.q))); render(); return; }
     if (e.target.closest('button.add')) {
