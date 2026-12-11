@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>OMSPACE · House configurator</title>
+<meta name="description" content="Configure your OMSPACE dome house online: model, glass walls, all-in-one module, glass type, assembly — live 3D and price.">
+<style>
+html,body{margin:0;height:100%;background:#0E1012;color:#F2EEE7;font:400 15px/1.5 -apple-system,'Segoe UI',Roboto,Arial,sans-serif}
+#ld{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:20px}
+#ld b{letter-spacing:.3em;font-weight:500}
+#ld .bar{width:180px;height:2px;background:rgba(242,238,231,.15);overflow:hidden}
+#ld .bar i{display:block;height:100%;width:30%;background:#C8A46A;animation:mv 1.2s ease-in-out infinite}
+@keyframes mv{0%{transform:translateX(-100%)}100%{transform:translateX(330%)}}
+#ld small{color:#A8A399}
+</style>
+</head>
+<body>
+<div id="ld"><b>OMSPACE</b><div class="bar"><i></i></div><small id="ldt">Loading the 3D model…</small></div>
+<script>
+// Loads the published 3D page of the chosen model, adds a scene hook and the configurator panel, and replaces this page with it.
+(async function () {
+  var IDS = ['d6', 'd7', 'd8', 'd9', 'd10', 'arc9'];
+  var m = (new URLSearchParams(location.search).get('m') || 'd6').toLowerCase(); if (IDS.indexOf(m) < 0) m = 'd6';
+  var HOME = location.href.split(/[?#]/)[0];
+  var LANGS = ['pl', 'ru', 'en', 'es'], qp = new URLSearchParams(location.search).get('lang');
+  var lang = (qp || (navigator.language || 'en').slice(0, 2)).toLowerCase(); if (LANGS.indexOf(lang) < 0) lang = 'en';
+  var LD = { pl: ['Ładujemy model 3D…', 'Nie udało się załadować modelu 3D. Odśwież stronę lub napisz do nas na WhatsApp.'],
+             ru: ['Загружаем 3D-модель…', 'Не удалось загрузить 3D-модель. Обновите страницу или напишите нам в WhatsApp.'],
+             en: ['Loading the 3D model…', 'The 3D model could not be loaded. Refresh the page or message us on WhatsApp.'],
+             es: ['Cargando el modelo 3D…', 'No se pudo cargar el modelo 3D. Actualiza la página o escríbenos por WhatsApp.'] }[lang];
+  document.documentElement.lang = lang; document.getElementById('ldt').textContent = LD[0];
+  var SRC = /(^|\.)3d\.omspace\.es$/.test(location.hostname) ? location.origin + '/' : 'https://3d.omspace.es/';
+  var ANCHOR = "const root = await buildGLB(await payload('glb')); root.name = 'model'; scene.add(root);";
+  var V = '20261211e';
+  try {
+    var r = await Promise.all([fetch(SRC + m + '/').then(function (x) { return x.text(); }),
+      fetch(new URL('calc.css?v=' + V, HOME)).then(function (x) { return x.text(); }),
+      fetch(new URL('calc.js?v=' + V, HOME)).then(function (x) { return x.text(); })]);
+    var page = r[0], css = r[1], js = r[2];
+    if (page.indexOf(ANCHOR) < 0) throw new Error('3D viewer changed');
+    page = page.replace(ANCHOR, ANCHOR + ' window.OMS = {THREE, scene, root, camera, renderer, dirty, META};');
+    page = page.replace(/<title>[\s\S]*?<\/title>/, '<title>OMSPACE · ' + m.toUpperCase() + '</title>');
+    page = page.replace('</head>', '<base href="' + SRC + m + '/">' +
+      '<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700&display=swap&subset=latin-ext,cyrillic" rel="stylesheet">' +
+      '<style id="cfg-css">' + css + '</style></head>');
+    page = page.replace('</body>', '<script>window.CFG_MODEL=' + JSON.stringify(m) + ';window.CFG_HOME=' + JSON.stringify(HOME) + ';window.CFG_LANG=' + JSON.stringify(lang) + ';<\/script><script id="cfg-js">' + js + '<\/script></body>');
+    document.open(); document.write(page); document.close();
+  } catch (e) {
+    document.getElementById('ldt').textContent = LD[1];
+  }
+})();
+</script>
+</body>
+</html>
