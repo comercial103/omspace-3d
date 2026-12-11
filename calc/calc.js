@@ -59,7 +59,7 @@ var TX = {
     houses: function (n) { var a = n % 10, b = n % 100; return n + ' ' + (a === 1 && b !== 11 ? 'дом' : a >= 2 && a <= 4 && (b < 12 || b > 14) ? 'дома' : 'домов'); },
     glass: ['Прозрачное', 'Сверхпрозрачное', 'Зеркальное', 'Евро-бронза', 'Золотая бронза', 'Евро-серое', 'Тёмно-серое', 'Чёрное', 'Сине-серое', 'Голубое', 'Тёмно-синее', 'Тёмно-зелёное', 'Светло-зелёное'],
     montOpt: [['Бригада OMSPACE', 'сборка купола под ключ', 'сборка дома под ключ'], ['Шеф-монтаж удалённо', 'ваша команда, мы ведём по видео'], ['Собираю сам', 'по видеоинструкции']],
-    places: ['Лес', 'Берег моря', 'Горы', 'Озёра, Мазуры']
+    places: ['Лес', 'Берег моря', 'Горы', 'Озёра', 'Пустыня']
   },
   pl: {
     wheelsT: "Wersja mobilna", wheels: "Na kołach lub na platformie", wheelsSub: "dom przyjeżdża już zmontowany", wheelsNote: "Wersję ARC 9 na kołach lub na platformie z dostawą w stanie zmontowanym wyceniamy indywidualnie — skontaktuj się z nami bezpośrednio.", wheelsL: "Na kołach/platformie, dostawa w całości", wheelsCta: "Skontaktuj się z nami", wheelsMsg: "Dzień dobry! Interesuje mnie ARC 9 na kołach / na platformie z dostawą w stanie zmontowanym.",
@@ -86,7 +86,7 @@ var TX = {
     houses: function (n) { var a = n % 10, b = n % 100; return n + ' ' + (n === 1 ? 'dom' : a >= 2 && a <= 4 && (b < 12 || b > 14) ? 'domy' : 'domów'); },
     glass: ['Przezroczyste', 'Ultra przezroczyste', 'Lustrzane', 'Euro brąz', 'Złoty brąz', 'Euro szare', 'Ciemnoszare', 'Czarne', 'Niebieskoszare', 'Błękitne', 'Ciemnoniebieskie', 'Ciemnozielone', 'Jasnozielone'],
     montOpt: [['Ekipa OMSPACE', 'montaż kopuły pod klucz', 'montaż domu pod klucz'], ['Zdalny nadzór montażu', 'Twoja ekipa, prowadzimy przez wideo'], ['Montuję sam', 'według instrukcji wideo']],
-    places: ['Las', 'Wybrzeże', 'Góry', 'Jeziora, Mazury']
+    places: ['Las', 'Wybrzeże', 'Góry', 'Jeziora', 'Pustynia']
   },
   en: {
     wheelsT: "Mobile version", wheels: "On wheels or on a platform", wheelsSub: "the house arrives fully assembled", wheelsNote: "For an ARC 9 on wheels or on a platform delivered fully assembled, please contact us directly — we price it individually.", wheelsL: "On wheels/platform, delivered assembled", wheelsCta: "Contact us", wheelsMsg: "Hello! I'm interested in an ARC 9 on wheels / on a platform, delivered fully assembled.",
@@ -113,7 +113,7 @@ var TX = {
     houses: function (n) { return n + ' ' + (n === 1 ? 'house' : 'houses'); },
     glass: ['Clear', 'Ultra clear', 'Mirror', 'Euro bronze', 'Golden bronze', 'Euro grey', 'Dark grey', 'Black', 'Blue grey', 'Light blue', 'Dark blue', 'Dark green', 'Light green'],
     montOpt: [['OMSPACE crew', 'turnkey dome assembly', 'turnkey house assembly'], ['Remote supervision', 'your team, we guide by video'], ['I build it myself', 'with the video instructions']],
-    places: ['Forest', 'Seaside', 'Mountains', 'Lakes, Masuria']
+    places: ['Forest', 'Seaside', 'Mountains', 'Lakes', 'Desert']
   },
   es: {
     wheelsT: "Versión móvil", wheels: "Sobre ruedas o sobre plataforma", wheelsSub: "la casa llega ya montada", wheelsNote: "Para el ARC 9 sobre ruedas o sobre plataforma entregado ya montado, contáctanos directamente: lo calculamos de forma individual.", wheelsL: "Sobre ruedas/plataforma, entrega montada", wheelsCta: "Contáctanos", wheelsMsg: "¡Hola! Me interesa el ARC 9 sobre ruedas / sobre plataforma, entregado ya montado.",
@@ -140,7 +140,7 @@ var TX = {
     houses: function (n) { return n + ' ' + (n === 1 ? 'casa' : 'casas'); },
     glass: ['Transparente', 'Ultra transparente', 'Espejo', 'Bronce euro', 'Bronce dorado', 'Gris euro', 'Gris oscuro', 'Negro', 'Gris azulado', 'Azul claro', 'Azul oscuro', 'Verde oscuro', 'Verde claro'],
     montOpt: [['Equipo OMSPACE', 'montaje de la cúpula llave en mano', 'montaje de la casa llave en mano'], ['Supervisión remota', 'tu equipo, te guiamos por vídeo'], ['Lo monto yo', 'con las instrucciones en vídeo']],
-    places: ['Bosque', 'Costa', 'Montaña', 'Lagos, Masuria']
+    places: ['Bosque', 'Costa', 'Montaña', 'Lagos', 'Desierto']
   }
 };
 if (!TX[LANG]) LANG = 'en';
@@ -173,7 +173,8 @@ var PLACES = [
   { id: 'forest', name: T.places[0], on: true },
   { id: 'sea', name: T.places[1], on: true },
   { id: 'mount', name: T.places[2], on: true },
-  { id: 'lakes', name: T.places[3], on: true }
+  { id: 'lakes', name: T.places[3], on: true },
+  { id: 'desert', name: T.places[4], on: true }
 ];
 
 // state: kept in the URL hash so switching models keeps the choice
@@ -355,8 +356,9 @@ function placeInit() {
   if (d.length() < 1e-3) d.set(0, -1); d.normalize();
   PL = { d: d, items: [] };
   three.scene.traverse(function (o) {
-    if (!o.isMesh || !/env_|far range|ground far/.test(o.name)) return;
-    PL.items.push({ o: o, vis: o.visible, sy: o.scale.y, col: o.material && o.material.color ? o.material.color.clone() : null,
+    var key = o.name || (o.parent && o.parent.name === 'ground' ? 'ground near' : '');
+    if (!o.isMesh || !/env_|far range|ground/.test(key)) return;
+    PL.items.push({ o: o, key: key, map: o.material && o.material.map, vis: o.visible, sy: o.scale.y, col: o.material && o.material.color ? o.material.color.clone() : null,
       m: o.isInstancedMesh ? o.instanceMatrix.array.slice() : null });
   });
   // water (and a sand strip) behind the house as seen from the start view; lifted above the lawn to avoid depth fighting
@@ -366,6 +368,18 @@ function placeInit() {
     w3.position.set(d.x * (near + dep / 2), y, d.y * (near + dep / 2)); w3.rotation.y = Math.atan2(d.x, d.y);
     w3.name = nm; w3.visible = false; w3.userData = { w: w, near: near, far: near + dep }; three.scene.add(w3); return w3;
   };
+  // the far ground's colours are fixed in its shader: turn them into uniforms so a landscape can recolour them
+  three.scene.traverse(function (o) {
+    var gr = o.name === 'ground far' || (o.parent && o.parent.name === 'ground');
+    if (!o.isMesh || !gr || !o.material.onBeforeCompile || o.material.userData.cfgGround) return;
+    var m = o.material, orig = m.onBeforeCompile; m.userData.cfgGround = true;
+    PL.gu = PL.gu || { uGF: { value: new Tt.Vector3(.10, .15, .044) }, uGA: { value: new Tt.Vector3(.52, .83, .42) }, uGB: { value: new Tt.Vector3(.92, 1.19, .83) } };
+    m.onBeforeCompile = function (sh) {
+      orig(sh); Object.assign(sh.uniforms, PL.gu);
+      sh.fragmentShader = 'uniform vec3 uGF;uniform vec3 uGA;uniform vec3 uGB;\n' + sh.fragmentShader.replace('vec3(.10,.15,.044)', 'uGF').replace('vec3(.52,.83,.42)', 'uGA').replace('vec3(.92,1.19,.83)', 'uGB');
+    };
+    m.customProgramCacheKey = function () { return 'cfg-ground-' + o.name; }; m.needsUpdate = true;
+  });
   PL.sea = mk(3000, 1400, 34, 0x1f6d8f, 0.35, 0.3, 0.35, 'cfg water');
   PL.sand = mk(3000, 12, 24, 0xd8c39a, 0.2, 1, 0.2, 'cfg sand');
   PL.lake = mk(240, 55, 26, 0x2f5f6e, 0.35, 0.25, 0.35, 'cfg water');
@@ -375,18 +389,24 @@ var PLACE_SET = {
   forest: {},
   sea: { hide: /env_(spruce|pine|birch|far_spruce|far_pine|far_birch|tree_shadows|fern|mount1|mount2)/, sy: { 'far range': 0.45 }, tint: { 'ground far': 0xe4cf9e }, water: 'sea' },
   mount: { hide: /env_(olive|cypress|daisy)/, sy: { 'env_mount1': 2.6, 'env_mount2': 2.3, 'far range': 1.7 } },
-  lakes: { hide: /env_(olive|cypress|mount1|mount2)/, sy: { 'far range': 0.3 }, water: 'lake' }
+  lakes: { hide: /env_(olive|cypress|mount1|mount2)/, sy: { 'far range': 0.3 }, water: 'lake' },
+  desert: { hide: /env_(olive|cypress|spruce|pine|birch|far_spruce|far_pine|far_birch|tree_shadows|fern|grass|daisy|bush)/, sy: { 'env_mount1': 0.8, 'env_mount2': 0.7, 'far range': 0.6 },
+    hide2: /far range/, tint: { 'env_rock': 0xe9c08f }, plain: { 'ground near': 0x9c7546, 'env_mount1': 0x8a5a35, 'env_mount2': 0x7d5230 },
+    gfar: [[.34, .24, .13], [.62, .54, .42], [.78, .68, .52]] }
 };
 function applyPlace() {
   if (!three) return; var P = placeInit(), cfg = PLACE_SET[S.place] || {}, Tt = three.THREE;
   var w = cfg.water ? P[cfg.water] : null, m4 = new Tt.Matrix4(), p = new Tt.Vector3(), zero = new Tt.Matrix4().makeScale(0, 0, 0);
   P.sea.visible = P.sand.visible = w === P.sea; P.lake.visible = w === P.lake;
+  if (P.gu) { var g3 = cfg.gfar || [[.10, .15, .044], [.52, .83, .42], [.92, 1.19, .83]]; ['uGF', 'uGA', 'uGB'].forEach(function (k, i) { P.gu[k].value.set(g3[i][0], g3[i][1], g3[i][2]); }); }
   P.items.forEach(function (it) {
-    var o = it.o, nm = o.name;
-    o.visible = it.vis && !(cfg.hide && cfg.hide.test(nm));
+    var o = it.o, nm = it.key;
+    o.visible = it.vis && !(cfg.hide && cfg.hide.test(nm)) && !(cfg.hide2 && cfg.hide2.test(nm));
     var k = Object.keys(cfg.sy || {}).filter(function (x) { return nm.indexOf(x) >= 0; })[0];
     o.scale.y = it.sy * (k ? cfg.sy[k] : 1);
-    if (it.col) { var t = Object.keys(cfg.tint || {}).filter(function (x) { return nm.indexOf(x) >= 0; })[0]; o.material.color.copy(it.col); if (t) o.material.color.multiply(new Tt.Color(cfg.tint[t])); }
+    if (it.col) { var t = Object.keys(cfg.tint || {}).filter(function (x) { return nm.indexOf(x) >= 0; })[0], f = Object.keys(cfg.plain || {}).filter(function (x) { return nm.indexOf(x) >= 0; })[0];
+      o.material.color.copy(it.col); if (t) o.material.color.multiply(new Tt.Color(cfg.tint[t]));
+      var mp = f ? null : it.map; if (o.material.map !== mp) { o.material.map = mp; o.material.needsUpdate = true; } if (f) o.material.color.set(cfg.plain[f]); }
     if (it.m) {
       o.instanceMatrix.array.set(it.m);
       if (w) { o.updateMatrixWorld();
