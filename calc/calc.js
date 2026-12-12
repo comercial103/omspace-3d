@@ -19,7 +19,7 @@ var COMMON = {
 var MODELS = {
   d6:   { label: 'D6',   area: 30,  kit: 38500, wall: 4830, mont: 7000,  base: 59.6,  extra: 7.6,  turn: true, entrance: true,
           std: ['wall_glass_front', 'wall_side_R'], ext: ['wall_side_L', 'wall_glass_back'] },
-  d7:   { label: 'D7',   area: 49,  kit: 45500, wall: 5600, mont: 8000,  base: 78.8,  extra: 9.7,
+  d7:   { label: 'D7',   area: 48,  kit: 45500, wall: 5600, mont: 8000,  base: 78.8,  extra: 9.7,
           std: ['wall_glass_front', 'wall_side_R'], ext: ['wall_side_L', 'wall_glass_back'] },
   d8:   { label: 'D8',   area: 64,  kit: 63700, wall: 6230, mont: 8500,  base: 116.6, extra: 13.4,
           std: ['wall_glass_front', 'wall_side_R'], ext: ['wall_side_L', 'wall_glass_back'] },
@@ -27,7 +27,7 @@ var MODELS = {
           std: ['wall_glass_front', 'wall_side_R'], ext: ['wall_side_L', 'wall_glass_back'] },
   d10:  { label: 'D10',  area: 110, kit: 91700, wall: 7630, mont: 13500, base: 328.4, extra: 25.0,
           std: ['wall_glass_front', 'wall_glass_left'], ext: ['wall_glass_back', 'wall_glass_right'] },
-  arc9: { label: 'ARC 9', area: 27, kit: 65000, wall: null, mont: 7000, base: 80.4, extra: 0, arc: true }
+  arc9: { label: 'ARC 9', area: 27.5, kit: 65000, wall: null, mont: 7000, base: 80.4, extra: 0, arc: true }
 };
 var MD = MODELS[M_ID] || MODELS.d6;
 var WA = '48511644964';
@@ -463,7 +463,7 @@ function render() {
   var el = document.getElementById('cfg');
   var g = GLASS.filter(function (x) { return x.id === S.glass; })[0];
   var montPrice = { crew: fmt(MD.mont) + (S.module && !MD.arc ? ' + ' + fmt(COMMON.moduleInstall) : ''), chef: fmt(COMMON.chef), self: fmt(0) };
-  var models = Object.keys(MODELS).map(function (k) { var m = MODELS[k]; return '<button class="chip' + (k === M_ID ? ' on' : '') + '" data-m="' + k + '">' + m.label + '<small>' + (m.area ? m.area + ' m²' : T.arch) + '</small></button>'; }).join('');
+  var models = Object.keys(MODELS).map(function (k) { var m = MODELS[k]; return '<button class="chip' + (k === M_ID ? ' on' : '') + '" data-m="' + k + '">' + m.label + '<small>' + (m.area ? (LANG === 'en' ? String(m.area) : String(m.area).replace('.', ',')) + ' m²' : T.arch) + '</small></button>'; }).join('');
   var walls = MD.arc ? '' :
     '<div class="sec"><div class="st">' + T.walls + '<em>+' + fmt(MD.wall) + ' ' + T.perWall + '</em></div><div class="chips" data-k="walls">' +
       [2, 3, 4].map(function (n) { return '<button class="chip' + (S.walls === n ? ' on' : '') + '" data-v="' + n + '">' + n + ' ' + T.of4 + '<small>' + (n === 2 ? T.std : '+' + fmt(MD.wall * (n - 2))) + '</small></button>'; }).join('') +
