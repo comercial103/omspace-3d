@@ -7,47 +7,60 @@
 <meta name="description" content="Configure your OMSPACE dome house online: model, glass walls, all-in-one module, glass type, assembly — live 3D and price.">
 <style>
 html,body{margin:0;height:100%;background:#0E1012;color:#F2EEE7;font:400 15px/1.5 -apple-system,'Segoe UI',Roboto,Arial,sans-serif}
-#ld{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:20px}
-#ld b{letter-spacing:.3em;font-weight:500}
-#ld .bar{width:180px;height:2px;background:rgba(242,238,231,.15);overflow:hidden}
-#ld .bar i{display:block;height:100%;width:30%;background:#C8A46A;animation:mv 1.2s ease-in-out infinite}
-@keyframes mv{0%{transform:translateX(-100%)}100%{transform:translateX(330%)}}
-#ld small{color:#A8A399}
+#ld{position:fixed;inset:0;overflow:hidden;background:#0E1012}
+#ld .im{position:absolute;inset:0;background:center/cover no-repeat;transform:scale(1.06);animation:kb 14s ease-out forwards;opacity:0;transition:opacity .8s}
+#ld .im.on{opacity:1}
+@keyframes kb{to{transform:scale(1)}}
+#ld:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,11,13,.55) 0%,rgba(10,11,13,.1) 35%,rgba(10,11,13,.15) 60%,rgba(10,11,13,.8) 100%)}
+#ld .top{position:absolute;z-index:2;top:max(22px,env(safe-area-inset-top));left:0;right:0;text-align:center;letter-spacing:.42em;font-weight:600;font-size:15px}
+#ld .bot{position:absolute;z-index:2;left:0;right:0;bottom:max(34px,env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;gap:12px;padding:0 24px;text-align:center}
+#ld .nm{font-size:clamp(26px,4vw,40px);font-weight:300;letter-spacing:-.01em}
+#ld .bar{width:min(320px,70vw);height:3px;background:rgba(242,238,231,.22);border-radius:2px;overflow:hidden}
+#ld .bar i{display:block;height:100%;width:0;background:#C8A46A;transition:width .3s}
+#ld small{color:rgba(242,238,231,.85);font-size:13.5px}
+#ld .tip{color:rgba(242,238,231,.7);font-size:13px;max-width:440px}
 </style>
 </head>
 <body>
-<div id="ld"><b>OMSPACE</b><div class="bar"><i></i></div><small id="ldt">Loading the 3D model…</small></div>
+<div id="ld"><div class="im"></div><div class="top">OMSPACE</div><div class="bot"><div class="nm" id="nm"></div><div class="bar"><i></i></div><small id="ldt">Loading the 3D model…</small><div class="tip" id="tip"></div></div></div>
 <script>
-// Loads the published 3D page of the chosen model, adds a scene hook and the configurator panel, and replaces this page with it.
 (async function () {
-  var IDS = ['d6', 'd7', 'd8', 'd9', 'd10', 'arc9'];
-  var m = (new URLSearchParams(location.search).get('m') || 'd6').toLowerCase(); if (IDS.indexOf(m) < 0) m = 'd6';
+  var IDS = ['d6', 'd7', 'd8', 'd9', 'd10', 'arc9'], RENDER = {"d6": "https://static.tildacdn.com/tila3466-3939-4966-b237-326239316538/d6_r.jpg", "d7": "https://static.tildacdn.com/tila3861-3862-4632-a537-383339353066/d7_r.jpg", "d8": "https://3d.omspace.es/calc/d8_r2.jpg", "d9": "https://static.tildacdn.com/tila3466-6632-4533-a139-313232363130/d9_r.jpg", "d10": "https://static.tildacdn.com/tila3466-3437-4132-b534-303134323538/d10_r.jpg", "arc9": "https://static.tildacdn.com/tila6236-6630-4536-a330-356366323630/arc9_r.jpg"}, SIZE = {"d6": 2039815, "d7": 27479051, "d8": 29810706, "d9": 29674691, "d10": 46048872, "arc9": 18490952}, NAME = {"d6": "D6 · 30 m²", "d7": "D7 · 49 m²", "d8": "D8 · 64 m²", "d9": "D9 · 81 m²", "d10": "D10 · 110 m²", "arc9": "ARC 9 · 27 m²"}, TXT = {"pl": ["Ładujemy model 3D…", "Nie udało się załadować modelu 3D. Odśwież stronę lub napisz do nas na WhatsApp.", "Po załadowaniu możesz obracać dom, wejść do środka i zmieniać szkło.", "MB"], "ru": ["Загружаем 3D-модель…", "Не удалось загрузить 3D-модель. Обновите страницу или напишите нам в WhatsApp.", "После загрузки дом можно вращать, заходить внутрь и менять стекло.", "МБ"], "en": ["Loading the 3D model…", "The 3D model could not be loaded. Refresh the page or message us on WhatsApp.", "Once loaded, you can turn the house, walk inside and change the glass.", "MB"], "es": ["Cargando el modelo 3D…", "No se pudo cargar el modelo 3D. Actualiza la página o escríbenos por WhatsApp.", "Al cargar, podrás girar la casa, entrar y cambiar el vidrio.", "MB"]}, VCSS = "#load{background:#0E1012 url(%s) center/cover no-repeat!important;color:#F2EEE7!important}#load:before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,11,13,.5),rgba(10,11,13,.25) 40%,rgba(10,11,13,.75))}#load>*{position:relative}#load span{opacity:.9!important}#load u{background:rgba(242,238,231,.25)!important}";
+  var q = new URLSearchParams(location.search), m = (q.get('m') || 'd6').toLowerCase(); if (IDS.indexOf(m) < 0) m = 'd6';
   var HOME = location.href.split(/[?#]/)[0];
-  var LANGS = ['pl', 'ru', 'en', 'es'], qp = new URLSearchParams(location.search).get('lang');
-  var lang = (qp || (navigator.language || 'en').slice(0, 2)).toLowerCase(); if (LANGS.indexOf(lang) < 0) lang = 'en';
-  var LD = { pl: ['Ładujemy model 3D…', 'Nie udało się załadować modelu 3D. Odśwież stronę lub napisz do nas na WhatsApp.'],
-             ru: ['Загружаем 3D-модель…', 'Не удалось загрузить 3D-модель. Обновите страницу или напишите нам в WhatsApp.'],
-             en: ['Loading the 3D model…', 'The 3D model could not be loaded. Refresh the page or message us on WhatsApp.'],
-             es: ['Cargando el modelo 3D…', 'No se pudo cargar el modelo 3D. Actualiza la página o escríbenos por WhatsApp.'] }[lang];
-  document.documentElement.lang = lang; document.getElementById('ldt').textContent = LD[0];
+  var LANGS = ['pl', 'ru', 'en', 'es'], lang = (q.get('lang') || (navigator.language || 'en').slice(0, 2)).toLowerCase(); if (LANGS.indexOf(lang) < 0) lang = 'en';
+  var T = TXT[lang]; document.documentElement.lang = lang;
+  var $ = function (s) { return document.querySelector(s); };
+  $('#ldt').textContent = T[0]; $('#tip').textContent = T[2]; $('#nm').textContent = NAME[m];
+  var img = new Image(); img.onload = function () { var e = $('#ld .im'); e.style.backgroundImage = 'url(' + RENDER[m] + ')'; e.classList.add('on'); }; img.src = RENDER[m];
   var SRC = /(^|\.)3d\.omspace\.es$/.test(location.hostname) ? location.origin + '/' : 'https://3d.omspace.es/';
   var ANCHOR = "const root = await buildGLB(await payload('glb')); root.name = 'model'; scene.add(root);";
-  var V = '20261211r';
+  var V = '20261212a', total = SIZE[m];
+  function show(n) { var p = Math.min(99, Math.round(n / total * 100)); $('#ld .bar i').style.width = p + '%';
+    $('#ldt').textContent = T[0] + ' ' + p + '% · ' + (n / 1048576).toFixed(1) + ' / ' + (total / 1048576).toFixed(0) + ' ' + T[3]; }
+  // download the 3D page with progress (bytes received of the known page size)
+  async function getPage(url) {
+    var r = await fetch(url); if (!r.ok) throw new Error('HTTP ' + r.status);
+    if (!r.body || !r.body.getReader || !window.TextDecoder) return r.text();
+    var rd = r.body.getReader(), dec = new TextDecoder(), out = [], n = 0;
+    for (;;) { var x = await rd.read(); if (x.done) break; n += x.value.length; out.push(dec.decode(x.value, { stream: true })); show(n); }
+    out.push(dec.decode()); return out.join('');
+  }
   try {
-    var r = await Promise.all([fetch(SRC + m + '/').then(function (x) { return x.text(); }),
-      fetch(new URL('calc.css?v=' + V, HOME)).then(function (x) { return x.text(); }),
-      fetch(new URL('calc.js?v=' + V, HOME)).then(function (x) { return x.text(); })]);
-    var page = r[0], css = r[1], js = r[2];
+    var jobs = [getPage(SRC + m + '/')];
+    jobs.push(fetch(new URL('calc.css?v=' + V, HOME)).then(function (x) { return x.text(); }));
+    jobs.push(fetch(new URL('calc.js?v=' + V, HOME)).then(function (x) { return x.text(); }));
+    var r = await Promise.all(jobs), page = r[0];
+    $('#ld .bar i').style.width = '100%';
+    var css = r[1], js = r[2];
     if (page.indexOf(ANCHOR) < 0) throw new Error('3D viewer changed');
     page = page.replace(ANCHOR, ANCHOR + ' window.OMS = {THREE, scene, root, camera, renderer, dirty, META};');
     page = page.replace(/<title>[\s\S]*?<\/title>/, '<title>OMSPACE · ' + m.toUpperCase() + '</title>');
-    page = page.replace('</head>', '<base href="' + SRC + m + '/">' +
-      '<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700&display=swap&subset=latin-ext,cyrillic" rel="stylesheet">' +
-      '<style id="cfg-css">' + css + '</style></head>');
     page = page.replace('</body>', '<script>window.CFG_MODEL=' + JSON.stringify(m) + ';window.CFG_HOME=' + JSON.stringify(HOME) + ';window.CFG_LANG=' + JSON.stringify(lang) + ';<\/script><script id="cfg-js">' + js + '<\/script></body>');
+    page = page.replace('</head>', '<base href="' + SRC + m + '/"><style id="ld-css">' + VCSS.replace('%s', RENDER[m]) + '</style>' + '<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700&display=swap&subset=latin-ext,cyrillic" rel="stylesheet"><style id="cfg-css">' + css + '</style>' + '</head>');
     document.open(); document.write(page); document.close();
   } catch (e) {
-    document.getElementById('ldt').textContent = LD[1];
+    $('#ldt').textContent = T[1];
   }
 })();
 </script>
