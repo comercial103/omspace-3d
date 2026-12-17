@@ -27,7 +27,7 @@ button{margin-top:20px;padding:12px 22px;background:#fff;color:#152019;border:0;
 @media(prefers-reduced-motion:reduce){.loader,.fill{transition:none}}
 </style></head><body><iframe title="Nasia 3D model" id="viewer" inert allow="fullscreen" allowfullscreen></iframe><div class="loader" id="loader"><div class="panel"><div class="brand">OM SPACE</div><h1>Nasia · Barnhouse 78 m²</h1><div class="row"><span id="status" role="status">Loading your home</span><span id="percent">0%</span></div><div class="track" role="progressbar" aria-label="Loading 3D model" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress"><div class="fill" id="fill"></div></div><button id="retry" hidden>Try again</button></div></div>
 <script>
-const manifest={size:23015658,sha256:'452df099ff44539195ecc09a30c93b570f5f87eea5598d380b036f7741fa96c0'};
+const manifest={size:22820443,sha256:'d263276a7aea719d24eb0fa08ddbde82b1b218e97a55a1cf75a634e2b972d1d2'};
 const viewer=document.querySelector('#viewer'),loader=document.querySelector('#loader'),status=document.querySelector('#status'),percent=document.querySelector('#percent'),bar=document.querySelector('#progress'),fill=document.querySelector('#fill'),retry=document.querySelector('#retry');
 let current=null;
 function update(value){
@@ -61,7 +61,7 @@ async function load(reload=false){
  viewer.src='about:blank';viewer.inert=true;loader.inert=false;loader.classList.remove('done');retry.hidden=true;status.textContent='Loading your home';update(manifest.size>0?0:null);
  try{
   armNetworkWatchdog(attempt);
-  const response=await fetch('model.html',{cache:reload?'reload':'default',signal:attempt.controller.signal});if(current!==attempt)return;if(!response.ok||!response.body)throw Error('Network error');
+  const response=await fetch('model.html?v=d263276a7aea719d24eb0fa08ddbde82b1b218e97a55a1cf75a634e2b972d1d2',{cache:reload?'reload':'default',signal:attempt.controller.signal});if(current!==attempt)return;if(!response.ok||!response.body)throw Error('Network error');
   armNetworkWatchdog(attempt);
   const chunks=[];let loaded=0;const reader=response.body.getReader();
   while(true){const {done,value}=await reader.read();if(current!==attempt)return;if(done)break;armNetworkWatchdog(attempt);chunks.push(value);loaded+=value.length;
